@@ -1,27 +1,44 @@
 {
-  "schema_version": "6.0.0-radar-bridge",
-  "updated_utc": "2026-12-05T11:00:59Z",
+  "schema_version": "6.0.1-repetition-guard",
+  "updated_utc": "2026-12-06T11:01:00Z",
   "channel": "PanchamDocs",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 16,
-  "avg_views": 807.0,
+  "latest_views": 5,
+  "avg_views": 821.0,
   "winner_hooks": [],
-  "avoid_lessons": [],
+  "avoid_lessons": [
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real"
+  ],
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "The Dog That Learned To Walk Upright 😢",
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | pattern). How Handshakes Transfer Bacteria 😨",
     "top_outliers": [
       {
-        "title": "The Dog That Learned To Walk Upright 😢",
-        "views": 10342434,
-        "views_per_hour": 268634.6,
-        "outlier_multiplier": 4.55,
+        "title": "How Handshakes Transfer Bacteria 😨",
+        "views": 7941542,
+        "views_per_hour": 196087.5,
+        "outlier_multiplier": 3.99,
         "source_handle": "@ZackDFilms"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
+  },
+  "repetition_guard": {
+    "status": "CRITICAL",
+    "banned_titles": [
+      "STOP Falling For This real_survival_miracles Trap!",
+      "STOP Falling For This historical_mysteries_treasures Trap!"
+    ],
+    "avoid_patterns": [
+      "stop falling for",
+      "falling for this",
+      "for this real",
+      "this real survival",
+      "real survival miracles",
+      "survival miracles trap"
+    ]
   },
   "phase2_rules": [
     "Open with 0-2.5s Four-S curiosity hook",
