@@ -1,14 +1,15 @@
 {
-  "generation": 19,
+  "generation": 20,
   "master_visual_rules": [
-    "Capture real‑time ambient temperature gradients via on‑set thermographic sensors and feed them into the volumetric scattering shader, causing mist density to thicken in cooler pockets and thin in warmer zones for tactile thermal realism.",
-    "Map the subject's galvanic skin response (GSR) to the chromatic shift of the photon‑density field, subtly tinting the luminescent mist from cool blue (calm) to warm amber (stress) to mirror emotional intensity.",
-    "Synchronize the camera's focus pull speed with the actor's heart‑rate variability, accelerating focus transitions during tachycardia spikes to heighten tension and slowing them during bradycardia for calm moments."
+    "Integrate real‑time ambient sound amplitude mapping into the volumetric mist shader, causing mist turbulence to swell with louder environmental noises and recede during silence for synesthetic immersion.",
+    "Link the actor's micro‑breath CO2 sensor data to the mist's refractive index, subtly sharpening edge definition when exhalation intensity spikes, creating a tactile breath‑visible veil.",
+    "Drive lens aperture modulation with the subject's pupil dilation measured via infrared eye‑tracking, narrowing the iris for heightened focus during stress and widening for relaxed moments to deepen emotional depth."
   ],
   "visual_avoid_rules": [
-    "Do not allow procedural mist to intersect with any hard‑coded lens flare artifacts; all flares must emerge organically from the light‑field simulation.",
-    "Prohibit any post‑process temporal blur that decouples breath‑driven mist pulses from the original frame timing."
+    "Never allow mist density to clip through reflective surfaces; enforce strict collision detection with all specular geometry.",
+    "Prohibit any static color grading LUT overrides that override biometric‑driven chromatic shifts.",
+    "Disallow any frame‑rate mismatches between biometric sensor streams and camera capture that could cause desynchronization of mist dynamics."
   ],
-  "latest_upgrade_note": "Integrated live thermal mapping and biometric‑driven color grading to make atmospheric mist react to both body heat and emotional state, deepening immersive detail.",
-  "updated_at": "2026-12-05T12:52:53.714016+00:00"
+  "latest_upgrade_note": "Added sound‑driven mist turbulence and breath‑responsive refractive detail, while syncing aperture to pupil dilation for hyper‑responsive atmospheric storytelling.",
+  "updated_at": "2026-12-06T12:53:07.481201+00:00"
 }
