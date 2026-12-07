@@ -1,42 +1,43 @@
 {
   "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-07T11:01:12Z",
+  "updated_utc": "2026-12-07T16:30:59Z",
   "channel": "PanchamDocs",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 21,
+  "latest_views": 4,
   "avg_views": 837.0,
   "winner_hooks": [],
   "avoid_lessons": [
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real"
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real",
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real"
   ],
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | pattern). Rescued Dog Gets New Front Legs 😥",
-    "top_outliers": [
-      {
-        "title": "Rescued Dog Gets New Front Legs 😥",
-        "views": 8359795,
-        "views_per_hour": 217137.5,
-        "outlier_multiplier": 4.63,
-        "source_handle": "@ZackDFilms"
-      },
-      {
-        "title": "Could An Obese Goalie Block Every Shot? 🤨",
-        "views": 4670755,
-        "views_per_hour": 115327.3,
-        "outlier_multiplier": 2.59,
-        "source_handle": "@ZackDFilms"
-      }
-    ],
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa S). Test high-curiosity angle around: how does, what happens if",
+    "top_outliers": [],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
+  },
+  "packaging_rules": {
+    "mobile_title_max_chars": 42,
+    "banned_vague_words": [
+      "amazing",
+      "incredible",
+      "insane",
+      "crazy",
+      "ultimate",
+      "secret",
+      "mindblowing"
+    ],
+    "single_biggest_fix": "FORMAT: Repeated title/template — Auto-Ban active"
   },
   "repetition_guard": {
     "status": "CRITICAL",
     "banned_titles": [
       "STOP Falling For This real_survival_miracles Trap!",
-      "STOP Falling For This historical_mysteries_treasures Trap!"
+      "STOP Falling For This historical_mysteries_treasures Trap!",
+      "Sherpa Survives 6 Days in Everest Blizzard Miracle",
+      "Sherpa Lost 6 Days on Everest Blizzard Survives"
     ],
     "avoid_patterns": [
       "stop falling for",
