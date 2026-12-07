@@ -1,15 +1,14 @@
 {
-  "generation": 20,
+  "generation": 21,
   "master_visual_rules": [
-    "Integrate real‑time ambient sound amplitude mapping into the volumetric mist shader, causing mist turbulence to swell with louder environmental noises and recede during silence for synesthetic immersion.",
-    "Link the actor's micro‑breath CO2 sensor data to the mist's refractive index, subtly sharpening edge definition when exhalation intensity spikes, creating a tactile breath‑visible veil.",
-    "Drive lens aperture modulation with the subject's pupil dilation measured via infrared eye‑tracking, narrowing the iris for heightened focus during stress and widening for relaxed moments to deepen emotional depth."
+    "Map real‑time wind velocity data from on‑set anemometers to the volumetric mist shader's vorticity field, causing gust‑driven ribbons of fog that swirl organically around moving subjects.",
+    "Synchronize the camera's ISO sensitivity to ambient light fluctuations measured by HDR photometers, automatically raising ISO in deep shadows to preserve grain texture and lowering it in highlights to retain crisp detail.",
+    "Link the actor's heart‑rate variability (HRV) to subtle chromatic aberration offsets in the lens, widening the effect during peaks of adrenaline to intensify emotional tension."
   ],
   "visual_avoid_rules": [
-    "Never allow mist density to clip through reflective surfaces; enforce strict collision detection with all specular geometry.",
-    "Prohibit any static color grading LUT overrides that override biometric‑driven chromatic shifts.",
-    "Disallow any frame‑rate mismatches between biometric sensor streams and camera capture that could cause desynchronization of mist dynamics."
+    "Prevent any biometric‑driven parameter from exceeding the physical limits of the lens hardware, avoiding over‑exposure or sensor clipping.",
+    "Disallow mist shader updates that bypass the established collision mesh, ensuring fog never penetrates solid objects."
   ],
-  "latest_upgrade_note": "Added sound‑driven mist turbulence and breath‑responsive refractive detail, while syncing aperture to pupil dilation for hyper‑responsive atmospheric storytelling.",
-  "updated_at": "2026-12-06T12:53:07.481201+00:00"
+  "latest_upgrade_note": "Integrated wind‑driven fog dynamics and HRV‑linked chromatic nuance for richer, physiologically‑responsive atmosphere.",
+  "updated_at": "2026-12-07T12:53:00.103602+00:00"
 }
