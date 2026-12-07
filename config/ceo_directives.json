@@ -1,25 +1,32 @@
 {
   "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-06T11:01:00Z",
+  "updated_utc": "2026-12-07T11:01:12Z",
   "channel": "PanchamDocs",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 5,
-  "avg_views": 821.0,
+  "latest_views": 21,
+  "avg_views": 837.0,
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real"
   ],
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | pattern). How Handshakes Transfer Bacteria 😨",
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | pattern). Rescued Dog Gets New Front Legs 😥",
     "top_outliers": [
       {
-        "title": "How Handshakes Transfer Bacteria 😨",
-        "views": 7941542,
-        "views_per_hour": 196087.5,
-        "outlier_multiplier": 3.99,
+        "title": "Rescued Dog Gets New Front Legs 😥",
+        "views": 8359795,
+        "views_per_hour": 217137.5,
+        "outlier_multiplier": 4.63,
+        "source_handle": "@ZackDFilms"
+      },
+      {
+        "title": "Could An Obese Goalie Block Every Shot? 🤨",
+        "views": 4670755,
+        "views_per_hour": 115327.3,
+        "outlier_multiplier": 2.59,
         "source_handle": "@ZackDFilms"
       }
     ],
