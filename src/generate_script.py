@@ -14,6 +14,11 @@ from src.utils import atomic_write_json, get_logger, safe_read_json
 logger = get_logger("script_gen")
 
 
+_BANNED_YESNO_RE = re.compile(r"(?:comment\s+)?(?:yes\s*(?:or|/|,)\s*no(?:\s+and\s+subscribe)?[?!.]*)", re.IGNORECASE)
+def _strip_yesno(text: str) -> str:
+    s = _BANNED_YESNO_RE.sub("", str(text or "")).strip()
+    return re.sub(r"\s{2,}", " ", s).strip(" ,")
+
 def load_used_topics(path: Path) -> list[str]:
     return list(safe_read_json(path, {"topics": []}).get("topics", []))
 
@@ -100,7 +105,7 @@ MANDATORY KALLAWAY SHORT-FORM + 9-SKILL DOCUMENTARY RULES:
 3. BODY BLOCK 1 (Dopamine Hit #1): Hyper-specific real documented facts — exact year, city/facility, real names/roles, and physical mechanism.
 4. 20-25 SECOND REHOOK (Attention Reset): Mid-way through the script, insert 1 clean contrast/curiosity pivot sentence (e.g. "That mistake alone should have ended it, but what happened forty minutes later was unthinkable.") to reset attention.
 5. BODY BLOCK 2 (Dopamine Hit #2): Deliver the second jaw-dropping twist or hidden resolution.
-6. DIRECT 1-LINE CTA (NO slow closing summary): Jump straight into a fresh, effortless topic-specific question (easy yes/no or 1-word answer) + natural subscribe trigger (lowercase natural speech, NO ALL-CAPS).
+6. DIRECT 1-LINE CTA (NO slow closing summary): Jump straight into a fresh, sharp topic-specific question (e.g., "Which moment shocked you most?" — STRICTLY NEVER say "yes or no" or "comment yes or no") + natural subscribe line.
 7. STRICT LENGTH: 165-198 spoken words ONLY. Simple everyday words, clear sentence-to-sentence logic. NO em-dashes (—), en-dashes (–), semicolons, brackets, or emojis.
 8. CAPTIONS THAT CONVERT ("description"): Add 1 bonus documented fact NOT spoken in the video + engaging question + 12-15 hashtags.
 9. "pinned_comment": 1 short, high-engagement question comment (with 1 emoji) to post immediately after upload.
