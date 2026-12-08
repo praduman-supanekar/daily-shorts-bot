@@ -1,14 +1,18 @@
 {
-  "generation": 21,
+  "generation": 22,
   "master_visual_rules": [
     "Map real‑time wind velocity data from on‑set anemometers to the volumetric mist shader's vorticity field, causing gust‑driven ribbons of fog that swirl organically around moving subjects.",
     "Synchronize the camera's ISO sensitivity to ambient light fluctuations measured by HDR photometers, automatically raising ISO in deep shadows to preserve grain texture and lowering it in highlights to retain crisp detail.",
-    "Link the actor's heart‑rate variability (HRV) to subtle chromatic aberration offsets in the lens, widening the effect during peaks of adrenaline to intensify emotional tension."
+    "Link the actor's heart‑rate variability (HRV) to subtle chromatic aberration offsets in the lens, widening the effect during peaks of adrenaline to intensify emotional tension.",
+    "Integrate a micro‑particle diffusion layer that reacts to temperature gradients captured by on‑set thermal cameras, adding fine, heat‑visible vapor trails that dissolve as the scene cools.",
+    "Employ a dynamic depth‑of‑field engine that modulates aperture blade shape in real time based on the subject's motion velocity, sharpening fast movement while softly blurring slower gestures for cinematic emphasis."
   ],
   "visual_avoid_rules": [
     "Prevent any biometric‑driven parameter from exceeding the physical limits of the lens hardware, avoiding over‑exposure or sensor clipping.",
-    "Disallow mist shader updates that bypass the established collision mesh, ensuring fog never penetrates solid objects."
+    "Disallow mist shader updates that bypass the established collision mesh, ensuring fog never penetrates solid objects.",
+    "Prohibit temperature‑driven vapor trails from intersecting with reflective surfaces in a way that creates unrealistic specular artifacts.",
+    "Avoid rapid aperture shape changes that could induce mechanical stress on the lens diaphragm beyond manufacturer specifications."
   ],
-  "latest_upgrade_note": "Integrated wind‑driven fog dynamics and HRV‑linked chromatic nuance for richer, physiologically‑responsive atmosphere.",
-  "updated_at": "2026-12-07T12:53:00.103602+00:00"
+  "latest_upgrade_note": "Added temperature‑responsive vapor diffusion and velocity‑based depth‑of‑field to deepen atmospheric realism while safeguarding hardware limits.",
+  "updated_at": "2026-12-08T12:51:53.553717+00:00"
 }
