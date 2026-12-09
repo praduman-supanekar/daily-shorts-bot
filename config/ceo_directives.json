@@ -1,26 +1,27 @@
 {
   "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-08T11:01:06Z",
+  "updated_utc": "2026-12-09T11:01:14Z",
   "channel": "PanchamDocs",
   "confidence": 0.5,
   "confidence_reason": "very small sample (<3 videos)",
   "latest_verdict": "NORMAL",
-  "latest_views": 4,
-  "avg_views": 846.0,
+  "latest_views": 12,
+  "avg_views": 806.0,
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real",
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real"
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real",
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real"
   ],
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa S). How Blocks Balance Past A Table’s Edge 🤔",
+    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa S). Why We Stay When We Should Leave 😢",
     "top_outliers": [
       {
-        "title": "How Blocks Balance Past A Table’s Edge 🤔",
-        "views": 5101285,
-        "views_per_hour": 134244.3,
-        "outlier_multiplier": 3.03,
+        "title": "Why We Stay When We Should Leave 😢",
+        "views": 5957600,
+        "views_per_hour": 147101.2,
+        "outlier_multiplier": 3.28,
         "source_handle": "@ZackDFilms"
       }
     ],
@@ -44,6 +45,7 @@
     "banned_titles": [
       "STOP Falling For This real_survival_miracles Trap!",
       "STOP Falling For This historical_mysteries_treasures Trap!",
+      "Sherpa Survives 6 Days in Everest Whiteout Miracle",
       "Sherpa Survives 6 Days in Everest Blizzard Miracle",
       "Sherpa Lost 6 Days on Everest Blizzard Survives"
     ],
