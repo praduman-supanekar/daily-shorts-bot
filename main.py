@@ -1,4 +1,4 @@
-"""PanchamDocs v15.2: Daily 2 Shorts + USA Trend & SEO Agent + TPM-Safe Flaw Hunter & Fixer Duo + Auto-Fallback Cinema."""
+"""PanchamDocs v16.5: Anti-AI-Slop Shield (Visual/Voice/BGM Rotation + Gemini Vision Inspector) + 30-Day Anti-Repetition + Title Sanitizer."""
 
 from __future__ import annotations
 
@@ -11,6 +11,16 @@ from pathlib import Path
 from typing import Any
 
 from src.analyze_performance import analyze_channel_performance, load_history, save_history
+from src.anti_repetition import (
+    build_strict_ban_prompt,
+    check_repetition,
+    format_ceo_directives_prompt,
+    load_ceo_directives,
+    sanitize_title,
+    sanitize_topic,
+    validate_title_clean,
+)
+from src.anti_slop_engine import inspect_rendered_video_with_vision, pick_episode_creative_package
 from src.channel_ceo_agent import run_ceo_channel_audit
 from src.fetch_trending import fetch_trending_headlines, optimize_viral_tags_and_hashtags
 from src.flaw_hunter_fixer_agents import run_flaw_hunter_and_fixer_loop
@@ -27,13 +37,11 @@ from src.stage_managers import (
     review_scenes_stage,
 )
 from src.upload_youtube import get_authenticated_service, upload_short
-from src.viral_growth_agent import optimize_viral_triggers
 from src.utils import atomic_write_json, cleanup_temp_outputs, get_logger, safe_read_json
+from src.viral_growth_agent import optimize_viral_triggers
 from src.visual_evolution_agents import enhance_scenes_with_visual_agents, evolve_visual_memory_after_run
 
 logger = get_logger("main")
-
-
 
 
 def _post_first_engagement_comment(video_id: str, comment_text: str) -> None:
@@ -51,7 +59,7 @@ def _post_first_engagement_comment(video_id: str, comment_text: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="PanchamDocs v15.2 Daily 2-Shorts Autonomous Factory")
+    parser = argparse.ArgumentParser(description="PanchamDocs v16.5 Anti-AI-Slop & Anti-Repetition Documentary Factory")
     parser.add_argument("--dry-run", action="store_true", help="Generate & review locally without uploading to YouTube")
     parser.add_argument("--config", default="config.json", help="Path to config.json")
     args = parser.parse_args()
@@ -67,6 +75,7 @@ def main() -> None:
     strategy_path = root / "strategy_memory.json"
     replied_path = root / "replied_comments.json"
     ceo_log_path = root / "ceo_decisions.json"
+    ceo_directives_path = root / "config" / "ceo_directives.json"
     visual_mem_path = root / "visual_memory.json"
     trending_ideas_path = root / "trending_ideas.json"
     out_dir = root / "output"
@@ -93,7 +102,7 @@ def main() -> None:
         )
 
         stage = "analytics_and_ceo"
-        logger.info("[2/7] Running Analytics + AI Channel CEO Agent (Manager 5)...")
+        logger.info("[2/7] Running Analytics + Pillar Rotation + AI Channel CEO Agent...")
         strategy = analyze_channel_performance(
             history_path=history_path,
             report_path=report_path,
@@ -111,10 +120,19 @@ def main() -> None:
             save_history(history_path, live_hist)
         logger.info("CEO Agent: %s", ceo_result["summary"])
 
+        # Load Master Empire CEO directives, Anti-Repetition Lock & Anti-AI-Slop Creative Package
+        ceo_directives = load_ceo_directives(ceo_directives_path)
+        ceo_directives_block = format_ceo_directives_prompt(ceo_directives)
+        creative_pkg = pick_episode_creative_package(live_hist)
+        ep_visual_style = creative_pkg["visual_style"]
+        ep_voice = creative_pkg["voice_profile"]
+        ep_bgm_mood = creative_pkg["bgm_mood"]
+
         chosen_type = strategy["chosen_type"]
         chosen_hook = strategy["chosen_hook"]
         part2_target = strategy["part2_target"]
         used_topics = load_used_topics(used_topics_path)
+        banned_stories_block = build_strict_ban_prompt(used_topics, live_hist, ceo_directives)
 
         stage = "usa_trending_research"
         logger.info("[2b/7] USA Trend & Ideas Agent gathering fresh USA documentary news & Google Trends...")
@@ -129,6 +147,7 @@ def main() -> None:
         approved_meta = None
         approved_video: Path | None = None
         final_scores: dict[str, float] = {}
+        vision_report: dict[str, Any] = {"vision_ok": True, "slop_risk": "skipped", "score": 9.0, "issues": []}
         best_candidate: dict[str, Any] | None = None
 
         for attempt in range(1, max_attempts + 1):
@@ -141,26 +160,51 @@ def main() -> None:
             if manager_feedback:
                 combined_feedback = f"{combined_feedback}\n\n{manager_feedback}"
 
-            # STAGE A: Generate Documentary Story + Scenes -> Dedicated Agent 1 (Flaw Hunter) & Agent 2 (Flaw Fixer)
+            # STAGE A: Generate Fresh Non-Duplicate Documentary Story (fast pre-render retry up to 3x)
             stage = f"script_and_scenes_a{attempt}"
             logger.info("[3/7] Generating Documentary Story + AI Scene Director storyboard...")
-            meta = generate_short_script(
-                config=config,
-                used_topics=used_topics,
-                analytics_feedback=combined_feedback,
-                trending_context=trending_context,
-            )
+            meta = None
+            script_retry_note = ""
+            for s_try in range(1, 4):
+                fb = f"{combined_feedback}\n\n{script_retry_note}".strip() if script_retry_note else combined_feedback
+                cand = generate_short_script(
+                    config=config,
+                    used_topics=used_topics,
+                    analytics_feedback=fb,
+                    trending_context=trending_context,
+                    ceo_directives_block=ceo_directives_block,
+                    banned_stories_block=banned_stories_block,
+                )
+                is_dup, dup_reason = check_repetition(
+                    candidate_topic=str(cand.get("topic", "")),
+                    candidate_title=str(cand.get("title", "")),
+                    used_topics=used_topics,
+                    history=live_hist,
+                    ceo_directives=ceo_directives,
+                    lookback_videos=30,
+                )
+                title_ok, title_reason = validate_title_clean(str(cand.get("title", "")))
+                if not is_dup and title_ok:
+                    meta = cand
+                    break
+                logger.warning(
+                    "Pre-render Guard REJECTED script try %d/3: dup=%s (%s) | title_ok=%s (%s) | title='%s'",
+                    s_try,
+                    is_dup,
+                    dup_reason,
+                    title_ok,
+                    title_reason,
+                    cand.get("title", ""),
+                )
+                script_retry_note = (
+                    f"HARD REJECTION ({dup_reason if is_dup else title_reason}): "
+                    f"DO NOT write about '{cand.get('topic')}' or '{cand.get('title')}'. "
+                    f"Pick a 100% DIFFERENT country, era, and real documented story with a clean human title!"
+                )
+                time.sleep(3.0)
 
-            # Pre-render duplicate check: if topic/title already exists in history or used_topics, auto-regenerate fresh topic!
-            past_keys = {str(x).strip().lower() for x in used_topics} | {
-                str(v.get("topic", "")).strip().lower() for v in live_hist[-40:]
-            } | {str(v.get("title", "")).strip().lower() for v in live_hist[-40:]}
-            if (
-                str(meta.get("topic", "")).strip().lower() in past_keys
-                or str(meta.get("title", "")).strip().lower() in past_keys
-            ) and attempt < max_attempts:
-                logger.warning("Duplicate topic/title '%s' caught BEFORE render — auto-regenerating fresh topic!", meta.get("title"))
-                manager_feedback = f"DUPLICATE REJECTED: NEVER reuse '{meta.get('topic')}' or '{meta.get('title')}'. Pick a 100% brand-new untold documentary story!"
+            if meta is None:
+                manager_feedback = f"ANTI-REPETITION GUARD: All 3 script drafts repeated past stories ({script_retry_note})."
                 continue
 
             logger.info("[3a/7] Running Dedicated Agent 1 (Flaw Hunter) -> Agent 2 (Flaw Fixer)...")
@@ -180,7 +224,7 @@ def main() -> None:
                 manager_feedback = f"SCENE MANAGER REJECTED ({m2['score']}/10): {m2['summary']} FIX: {m2['fixes']}"
                 continue
 
-            # STAGE B: Voiceover + Captions -> MANAGER 3
+            # STAGE B: Voiceover (Rotated Voice/Pacing Profile) + Captions -> MANAGER 3
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
             mp3_path = out_dir / f"voice_{stamp}_a{attempt}.mp3"
             captions_path = out_dir / f"captions_{stamp}_a{attempt}.json"
@@ -189,14 +233,14 @@ def main() -> None:
             atomic_write_json(storyboard_path, meta, create_backup=False)
 
             stage = f"audio_captions_a{attempt}"
-            logger.info("[4/7] Synthesizing voiceover & karaoke captions...")
+            logger.info("[4/7] Synthesizing voiceover (%s, %s) & karaoke captions...", ep_voice["voice"], ep_voice["rate"])
             captions = generate_voiceover(
                 script_text=meta["script"],
                 mp3_path=mp3_path,
                 captions_json_path=captions_path,
-                voice=config.get("voice", "en-US-BrianMultilingualNeural"),
-                rate=config.get("voice_rate", "+4%"),
-                pitch=config.get("voice_pitch", "-1Hz"),
+                voice=ep_voice["voice"],
+                rate=ep_voice["rate"],
+                pitch=ep_voice["pitch"],
                 max_words_per_caption=int(video_cfg.get("max_words_per_caption", 3)),
             )
 
@@ -207,9 +251,9 @@ def main() -> None:
                 manager_feedback = f"AUDIO/CAPTION MANAGER REJECTED: {m3['summary']} FIX: {m3['fixes']}"
                 continue
 
-            # STAGE C: Render Video -> MANAGER 4 (10-Member Master Audit Board)
+            # STAGE C: Render Video (Rotated Visual Style + BGM Mood) -> MANAGER 4 + Gemini Vision Anti-Slop Inspector
             stage = f"render_video_a{attempt}"
-            logger.info("[5/7] Rendering 1080x1920 3-Layer Auto-Fallback Cinema Short...")
+            logger.info("[5/7] Rendering 1080x1920 Cinema Short (Style=%s | BGM=%s)...", ep_visual_style["id"], ep_bgm_mood["id"])
             render_short_video(
                 audio_path=mp3_path,
                 captions=captions,
@@ -221,21 +265,43 @@ def main() -> None:
                 scenes=meta.get("scenes", []),
                 bgm_volume=float(video_cfg.get("bgm_volume", 0.16)),
                 gl_renderer=str(video_cfg.get("gl_renderer", "swangle")),
+                visual_style=ep_visual_style,
+                bgm_mood=ep_bgm_mood,
             )
 
             rendered_scenes = safe_read_json(root / "remotion" / "render_props.json", {}).get("scenes", meta.get("scenes", []))
             m4 = review_final_video_stage(video_path, meta=meta, scenes=rendered_scenes, min_score=min_score)
-            logger.info("MANAGER 4 (Final Video): approved=%s | score=%.1f/10 | %s", m4["approved"], m4["score"], m4["summary"])
+            v_check = inspect_rendered_video_with_vision(video_path, title=str(meta.get("title", "")), topic=str(meta.get("topic", "")))
+            logger.info(
+                "MANAGER 4 (Final Video): approved=%s | score=%.1f/10 | Vision=%s (risk=%s, %.1f/10)",
+                m4["approved"],
+                m4["score"],
+                v_check["vision_ok"],
+                v_check["slop_risk"],
+                v_check["score"],
+            )
 
-            cur_scores = {"script": m1_score, "scenes": m2["score"], "audio": m3["score"], "video": m4["score"]}
+            if not v_check["vision_ok"] and attempt < max_attempts:
+                delete_rejected_artifacts(video_path, mp3_path, captions_path, storyboard_path)
+                manager_feedback = f"GEMINI VISION ANTI-SLOP REJECTED (risk={v_check['slop_risk']}): {v_check['issues']}"
+                continue
 
-            if m4["approved"]:
+            cur_scores = {
+                "script": m1_score,
+                "scenes": m2["score"],
+                "audio": m3["score"],
+                "video": m4["score"],
+                "vision": v_check["score"],
+            }
+
+            if m4["approved"] and v_check["vision_ok"]:
                 if best_candidate and best_candidate["video_path"] != video_path:
                     delete_rejected_artifacts(*best_candidate["artifacts"])
                 approved_meta = meta
                 approved_video = video_path
                 final_scores = cur_scores
-                logger.info("ALL STAGE MANAGERS & 10-MEMBER BOARD APPROVED! Scores=%s", final_scores)
+                vision_report = v_check
+                logger.info("ALL STAGE MANAGERS + GEMINI VISION APPROVED! Scores=%s", final_scores)
                 evolve_visual_memory_after_run(visual_mem_path, str(meta.get("topic", "")), m4["score"], m4.get("summary", ""))
                 break
 
@@ -248,6 +314,7 @@ def main() -> None:
                         "meta": meta,
                         "video_path": video_path,
                         "scores": cur_scores,
+                        "vision": v_check,
                         "summary": m4.get("summary", ""),
                         "artifacts": (video_path, mp3_path, captions_path, storyboard_path),
                     }
@@ -262,6 +329,7 @@ def main() -> None:
             approved_meta = best_candidate["meta"]
             approved_video = best_candidate["video_path"]
             final_scores = best_candidate["scores"]
+            vision_report = best_candidate.get("vision", vision_report)
             logger.warning(
                 "No attempt reached %.1f/10 — finishing & publishing BEST improved candidate (video %.1f/10, all=%s)!",
                 min_score,
@@ -276,12 +344,12 @@ def main() -> None:
             )
 
         if not approved_video or not approved_meta:
-            msg = f"All {max_attempts} attempts failed technical integrity checks. Last reason: {manager_feedback}"
+            msg = f"All {max_attempts} attempts failed integrity/anti-slop checks. Last reason: {manager_feedback}"
             logger.error(msg)
             send_failure_alert("stage_managers_rejected_all", msg)
             sys.exit(1)
 
-        # Dedicated USA Viral SEO Tags & Hashtags Optimizer right before upload
+        # Dedicated USA Viral SEO Tags & Hashtags Optimizer + Final Hard Title Cleanliness Gate
         stage = "usa_seo_optimization"
         logger.info("[5b/7] USA Viral SEO Agent optimizing Title, 15 USA Search Tags & Targeted Hashtags...")
         approved_meta = optimize_viral_tags_and_hashtags(
@@ -289,9 +357,25 @@ def main() -> None:
             pillar=chosen_type,
             trending_context=trending_context,
         )
+        approved_meta["title"] = sanitize_title(
+            str(approved_meta.get("title", "")),
+            fallback_headline=str(approved_meta.get("hook_headline", "")),
+        )
+        approved_meta["topic"] = sanitize_topic(str(approved_meta.get("topic", "")), title=approved_meta["title"])
+        final_ok, final_reason = validate_title_clean(approved_meta["title"])
+        if not final_ok:
+            raise RuntimeError(f"Pre-upload Title Safety Gate blocked dirty title ({final_reason}): {approved_meta['title']}")
 
         if args.dry_run:
-            logger.info("[6/7] Dry-run enabled — READY TO PUBLISH: %s (%s)", approved_video.name, final_scores)
+            logger.info(
+                "[6/7] Dry-run enabled — READY TO PUBLISH: %s | Title='%s' | Style=%s | Voice=%s | Vision=%s (%s)",
+                approved_video.name,
+                approved_meta["title"],
+                ep_visual_style["id"],
+                ep_voice["voice"],
+                vision_report["slop_risk"],
+                final_scores,
+            )
             cleanup_temp_outputs(out_dir, keep_latest=2)
             return
 
@@ -318,7 +402,7 @@ def main() -> None:
         if not pin_txt:
             pin_txt = optimize_viral_triggers("documentary", approved_meta["title"], approved_meta["hook_headline"], approved_meta["script"]).get("pinned_comment", "")
         _post_first_engagement_comment(str(result.get("video_id", "")), pin_txt)
-        save_used_topic(used_topics_path, approved_meta["topic"])
+        save_used_topic(used_topics_path, approved_meta["topic"], title=approved_meta["title"])
 
         history.append(
             {
@@ -328,6 +412,10 @@ def main() -> None:
                 "title": approved_meta["title"],
                 "video_type": chosen_type,
                 "hook_style": chosen_hook,
+                "visual_style": ep_visual_style["id"],
+                "voice_profile": ep_voice["id"],
+                "bgm_mood": ep_bgm_mood["id"],
+                "vision_slop_risk": vision_report.get("slop_risk", "skipped"),
                 "uploaded_at": datetime.now(timezone.utc).isoformat(),
                 "privacy_status": result.get("privacy_status", "public"),
                 "processing_status": result.get("processing_status", ""),
@@ -342,11 +430,14 @@ def main() -> None:
         save_history(history_path, history)
 
         stage = "telegram_report"
-        logger.info("[7/7] Sending Telegram CEO & Stage-Manager Report...")
+        logger.info("[7/7] Sending Telegram CEO & Anti-Slop Report...")
         avg_qc = round(sum(final_scores.values()) / max(1, len(final_scores)), 1)
         send_telegram_report(
-            title=f"[MANAGERS {avg_qc}/10] {approved_meta['title']}",
-            topic=f"[{chosen_type}] {approved_meta['topic']} | {ceo_result['summary']}",
+            title=f"[v16.5 {avg_qc}/10 | Vision:{vision_report.get('slop_risk', 'ok')}] {approved_meta['title']}",
+            topic=(
+                f"[{chosen_type} | {ep_visual_style['id']} | {ep_voice['id']}] "
+                f"{approved_meta['topic']} | {ceo_result['summary']}"
+            ),
             url=result.get("url", ""),
             hook_style=chosen_hook,
             is_part2=bool(part2_target),
