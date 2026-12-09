@@ -21,7 +21,7 @@
       "likes": 0,
       "comments": 0,
       "score": 1.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-11-30T14:03:04.836436+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-07T12:46:03.993949+00:00"
@@ -47,7 +47,7 @@
       "likes": 2,
       "comments": 0,
       "score": 160.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-01T14:50:23.752403+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-08T12:46:00.873431+00:00"
@@ -73,7 +73,7 @@
       "likes": 30,
       "comments": 2,
       "score": 1088.99,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "P9zSM15ipDQ",
@@ -96,7 +96,7 @@
       "likes": 13,
       "comments": 0,
       "score": 569.2,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "rb1LtiPUaPs",
@@ -119,8 +119,10 @@
       "likes": 2,
       "comments": 0,
       "score": 168.56,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
-      "rescued_at": "2026-12-02T15:00:59.977882+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "rescued_at": "2026-12-02T15:00:59.977882+00:00",
+      "ceo_status": "privated",
+      "ceo_action_at": "2026-12-09T12:46:05.385962+00:00"
     },
     {
       "video_id": "FbE82oiE0Do",
@@ -143,8 +145,10 @@
       "likes": 0,
       "comments": 0,
       "score": 12.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
-      "rescued_at": "2026-12-02T15:00:59.977882+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "rescued_at": "2026-12-02T15:00:59.977882+00:00",
+      "ceo_status": "privated",
+      "ceo_action_at": "2026-12-09T12:46:05.385962+00:00"
     },
     {
       "video_id": "QTHwivhxH90",
@@ -167,7 +171,7 @@
       "likes": 1,
       "comments": 0,
       "score": 114.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-02T15:00:59.977882+00:00"
     },
     {
@@ -191,7 +195,7 @@
       "likes": 0,
       "comments": 0,
       "score": 10.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-03T12:46:09.006581+00:00"
     },
     {
@@ -215,7 +219,7 @@
       "likes": 1,
       "comments": 0,
       "score": 115.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-04T12:46:05.803752+00:00"
     },
     {
@@ -239,7 +243,7 @@
       "likes": 0,
       "comments": 0,
       "score": 0.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-04T12:46:05.803752+00:00"
     },
     {
@@ -263,7 +267,7 @@
       "likes": 2,
       "comments": 0,
       "score": 181.65,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-05T12:46:15.644169+00:00"
     },
     {
@@ -287,7 +291,7 @@
       "likes": 7,
       "comments": 1,
       "score": 418.31,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "KclbDGWFCbg",
@@ -310,7 +314,7 @@
       "likes": 4,
       "comments": 1,
       "score": 487.11,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-07T12:46:03.993949+00:00"
     },
     {
@@ -334,14 +338,14 @@
       "likes": 3,
       "comments": 1,
       "score": 534.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00",
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
       "rescued_at": "2026-12-08T12:46:00.873431+00:00"
     },
     {
       "video_id": "jp0XHflF-lI",
       "url": "https://www.youtube.com/shorts/jp0XHflF-lI",
       "topic": "real_survival_miracles",
-      "title": "2‑Inch Bolt That Kept a Man Alive for 76 Days #Shorts",
+      "title": "STOP Falling For This real_survival_miracles Trap! #Shorts",
       "video_type": "real_survival_miracles",
       "hook_style": "secret_mechanism",
       "uploaded_at": "2026-12-01T15:12:44.485229+00:00",
@@ -358,7 +362,8 @@
       "likes": 1,
       "comments": 1,
       "score": 328.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "rescued_at": "2026-12-09T12:46:05.385962+00:00"
     },
     {
       "video_id": "zQ60NLavMEQ",
@@ -381,7 +386,7 @@
       "likes": 0,
       "comments": 1,
       "score": 233.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "2hs0vQGwpwg",
@@ -404,7 +409,7 @@
       "likes": 2,
       "comments": 1,
       "score": 340.24,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "R6VJABMQ4hY",
@@ -427,7 +432,7 @@
       "likes": 0,
       "comments": 1,
       "score": 248.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "gGJFlqeZSmU",
@@ -450,7 +455,7 @@
       "likes": 0,
       "comments": 1,
       "score": 234.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "RBjfMB45pIU",
@@ -473,7 +478,7 @@
       "likes": 0,
       "comments": 1,
       "score": 251.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "RDrkyW4Z61Q",
@@ -496,7 +501,7 @@
       "likes": 0,
       "comments": 1,
       "score": 234.0,
-      "last_checked": "2026-12-08T12:45:59.440575+00:00"
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
     },
     {
       "video_id": "1b2p0RUeHa8",
@@ -506,6 +511,29 @@
       "video_type": "real_survival_miracles",
       "hook_style": "unsolved_question",
       "uploaded_at": "2026-12-08T13:03:59.810378+00:00",
+      "privacy_status": "public",
+      "processing_status": "upload=processed, processing=succeeded",
+      "manager_scores": {
+        "script": 8.9,
+        "scenes": 9.1,
+        "audio": 9.5,
+        "video": 8.99
+      },
+      "metrics_status": "api_ok",
+      "views": 13,
+      "likes": 0,
+      "comments": 1,
+      "score": 243.0,
+      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+    },
+    {
+      "video_id": "MkiDy1DfdRQ",
+      "url": "https://www.youtube.com/shorts/MkiDy1DfdRQ",
+      "topic": "real_survival_miracles",
+      "title": "2‑Inch Bolt That Saved a Sherpa on Everest – Miracle Rescue #Shorts",
+      "video_type": "real_survival_miracles",
+      "hook_style": "secret_mechanism",
+      "uploaded_at": "2026-12-09T13:05:03.045656+00:00",
       "privacy_status": "public",
       "processing_status": "upload=processed, processing=succeeded",
       "manager_scores": {
