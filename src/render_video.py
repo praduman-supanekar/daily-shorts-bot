@@ -1,4 +1,4 @@
-"""Render a 1080x1920 Modern Paper-Cutout Marionette Short via Remotion with word-to-word sync & cinematic BGM/SFX."""
+"""Render a 1080x1920 Documentary Cinema Short via Remotion with word-to-word sync, rotating visual styles, & varied BGM/SFX."""
 
 from __future__ import annotations
 
@@ -83,7 +83,6 @@ def build_sfx_wav(duration: float, scenes: list[dict[str, Any]], out_wav: Path, 
     buf = np.zeros(n, dtype=np.float32)
     rng = np.random.default_rng(2026)
 
-    # Soft storybook whoosh
     wn = int(sr * 0.24)
     wt = np.linspace(0.0, 0.24, wn, endpoint=False, dtype=np.float32)
     whoosh = np.convolve(
@@ -92,7 +91,6 @@ def build_sfx_wav(duration: float, scenes: list[dict[str, Any]], out_wav: Path, 
         mode="same",
     ) * (np.sin(np.pi * wt / 0.24) ** 1.8)
 
-    # Golden chime bell (exact @thelostpuranas storytelling punctuation!)
     bn = int(sr * 0.55)
     bt = np.linspace(0.0, 0.55, bn, endpoint=False, dtype=np.float32)
     bell = (
@@ -101,12 +99,10 @@ def build_sfx_wav(duration: float, scenes: list[dict[str, Any]], out_wav: Path, 
         + 0.2 * np.sin(2.0 * np.pi * 1760.0 * bt)
     ).astype(np.float32) * np.exp(-5.5 * bt)
 
-    # Heavy vault door slam thud
     sn = int(sr * 0.28)
     st = np.linspace(0.0, 0.28, sn, endpoint=False, dtype=np.float32)
     slam = np.sin(2.0 * np.pi * np.cumsum(110.0 * np.exp(-14.0 * st) + 38.0) / float(sr)).astype(np.float32) * np.exp(-12.0 * st)
 
-    # 0.0s Cinematic Sub-Bass Hook Boom (instant scroll-stopper!)
     bn_h = int(sr * 0.45)
     bt_h = np.linspace(0.0, 0.45, bn_h, endpoint=False, dtype=np.float32)
     hook_boom = np.sin(2.0 * np.pi * np.cumsum(92.0 * np.exp(-8.5 * bt_h) + 34.0) / float(sr)).astype(np.float32) * np.exp(-6.5 * bt_h)
@@ -116,7 +112,6 @@ def build_sfx_wav(duration: float, scenes: list[dict[str, Any]], out_wav: Path, 
     for i, sc in enumerate(scenes):
         ts = float(sc.get("startSec", 0.0))
         stype = sc.get("scene_type", "")
-        # Subtle whoosh on major beats (every 2nd rapid cut so it never feels spammy)
         if i > 0 and i % 2 == 1:
             _add_sfx(buf, max(0.0, ts - 0.05), whoosh, sr, 0.32)
         if i == twist_idx:
@@ -139,11 +134,13 @@ def build_warm_bgm_wav(
     out_wav: Path,
     twist_drop_sec: float | None = None,
     sr: int = 22050,
+    bgm_mood: dict[str, Any] | None = None,
 ) -> Path:
     n = int((duration + 1.0) * sr)
     t = np.linspace(0.0, n / float(sr), n, endpoint=False, dtype=np.float32)
-    beat = 60.0 / 88.0
-    chords = [
+    bpm = float((bgm_mood or {}).get("bpm", 88.0))
+    beat = 60.0 / max(60.0, bpm)
+    chords = (bgm_mood or {}).get("chords") or [
         (73.42, [220.0, 261.63, 329.63]),
         (65.41, [196.0, 246.94, 293.66]),
         (58.27, [174.61, 220.0, 261.63]),
@@ -159,8 +156,9 @@ def build_warm_bgm_wav(
             pad[m] = sum(0.18 * np.sin(2.0 * np.pi * f * tm) for f in notes) * (0.7 + 0.3 * np.sin(np.pi * tm))
     mix = np.convolve(sub + pad * 0.60, np.ones(11, dtype=np.float32) / 11.0, mode="same")
 
+    # Dramatic 0.55s silence drop right before the twist for human-edited pacing feel
     if twist_drop_sec is not None and 2.0 < twist_drop_sec < duration - 2.0:
-        d_start = int(max(0.0, twist_drop_sec - 0.35) * sr)
+        d_start = int(max(0.0, twist_drop_sec - 0.55) * sr)
         d_end = int(min(duration, twist_drop_sec) * sr)
         ramp = int(0.04 * sr)
         if d_end > d_start + 2 * ramp:
@@ -216,6 +214,8 @@ def render_short_video(
     scenes: list[dict[str, Any]] | None = None,
     bgm_volume: float = 0.16,
     gl_renderer: str = "swangle",
+    visual_style: dict[str, str] | None = None,
+    bgm_mood: dict[str, Any] | None = None,
     **kwargs: Any,
 ) -> Path:
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
@@ -227,7 +227,7 @@ def render_short_video(
     duration = _probe_duration(audio_path)
     raw_scenes = scenes or [{"scene_type": "hero_closeup", "setting": "bank_street", "items": []}]
     synced_scenes = sync_scenes_to_narration(raw_scenes, captions, duration)
-    synced_scenes = generate_scene_artworks(synced_scenes, public_dir / 'art', steps=8)
+    synced_scenes = generate_scene_artworks(synced_scenes, public_dir / "art", steps=6, visual_style=visual_style)
     twist_idx = max(3, int(len(synced_scenes) * 0.62))
     twist_drop_sec = float(synced_scenes[twist_idx]["startSec"]) if len(synced_scenes) > twist_idx else None
 
@@ -238,7 +238,7 @@ def render_short_video(
     else:
         tmp_bgm = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
         tmp_bgm.close()
-        bgm_in = build_warm_bgm_wav(duration, Path(tmp_bgm.name), twist_drop_sec=twist_drop_sec)
+        bgm_in = build_warm_bgm_wav(duration, Path(tmp_bgm.name), twist_drop_sec=twist_drop_sec, bgm_mood=bgm_mood)
 
     tmp_sfx = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
     tmp_sfx.close()
@@ -296,7 +296,7 @@ def render_short_video(
         f"--props={props_file.resolve()}",
         f"--gl={gl_renderer}",
     ]
-    logger.info("Rendering %.1fs Modern Marionette Paper-Cutout Short via Remotion...", duration)
+    logger.info("Rendering %.1fs Documentary Short via Remotion...", duration)
     subprocess.run(cmd, cwd=str(remotion_dir), check=True)
     meta = validate_rendered_video(output_mp4)
     logger.info("Validated Short: %.2fs, %.2f MB", meta["duration"], meta["size_bytes"] / (1024 * 1024))

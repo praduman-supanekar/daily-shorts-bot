@@ -1,14 +1,11 @@
-"""100% AI-Generated High-Tech 3D Animated Cinema Engine (Apache 2.0 Commercial-Safe, ZERO Random Stock Photos!):
-Layer 1: Cloudflare Account #1 (@cf/black-forest-labs/flux-1-schnell, 6 steps)
-Layer 2: Cloudflare Account #2 (auto-switch on 429 / daily quota)
-NEVER dumps random unrelated Wikimedia stock photos!
-"""
+"""Anti-Slop Multi-Style Cinema Art Engine (Apache 2.0 Commercial-Safe, Rotating Episode Styles + 3-Account Cloudflare Auto-Failover)."""
 
 from __future__ import annotations
 
 import base64
 import json
 import os
+import random as _mood_rng
 import time
 import urllib.error
 import urllib.request
@@ -17,6 +14,7 @@ from typing import Any
 
 from src.utils import get_logger
 
+logger = get_logger("flux_art")
 
 EPISODE_COLOR_MOODS = [
     "dramatic amber and deep teal cinematic lighting, golden rim highlights",
@@ -26,13 +24,9 @@ EPISODE_COLOR_MOODS = [
     "crisp museum spotlighting with rich violet and gold atmospheric depth",
 ]
 
-import random as _mood_rng
-logger = get_logger("flux_art")
-
-STYLE_SUFFIX = (
-    "high-tech 3D stylized cinematic animation frame, Arcane and Netflix animated documentary art style, "
-    "Unreal Engine 5 stylized render, crystal-clear visual storytelling, expressive 3D animated characters, "
-    "dramatic volumetric neon and warm rim lighting, ultra-detailed crisp textures, vertical 9:16 framing, "
+DEFAULT_STYLE_SUFFIX = (
+    "photorealistic 35mm documentary cinema frame, authentic film grain, natural tungsten and deep teal lighting, "
+    "shallow depth of field, crystal-clear visual storytelling, vertical 9:16 framing, "
     "strictly no text, no letters, no signs, no watermark, no collage"
 )
 
@@ -43,14 +37,11 @@ class CloudflareQuotaExhausted(RuntimeError):
 
 def _get_cloudflare_accounts() -> list[tuple[str, str, str]]:
     accounts: list[tuple[str, str, str]] = []
-    acc1 = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    tok1 = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if acc1 and tok1:
-        accounts.append(("Cloudflare#1", acc1, tok1))
-    acc2 = os.environ.get("CLOUDFLARE_ACCOUNT_ID_2", "").strip()
-    tok2 = os.environ.get("CLOUDFLARE_API_TOKEN_2", "").strip()
-    if acc2 and tok2:
-        accounts.append(("Cloudflare#2", acc2, tok2))
+    for idx, suffix in enumerate(("", "_2", "_3"), start=1):
+        acc = os.environ.get(f"CLOUDFLARE_ACCOUNT_ID{suffix}", "").strip()
+        tok = os.environ.get(f"CLOUDFLARE_API_TOKEN{suffix}", "").strip()
+        if acc and tok:
+            accounts.append((f"Cloudflare#{idx}", acc, tok))
     return accounts
 
 
@@ -63,7 +54,7 @@ def _call_flux1_schnell(account_id: str, api_token: str, prompt: str, steps: int
         headers={
             "Authorization": f"Bearer {api_token}",
             "Content-Type": "application/json",
-            "User-Agent": "daily-shorts-bot/16.0",
+            "User-Agent": "daily-shorts-bot/16.5",
         },
         method="POST",
     )
@@ -89,6 +80,7 @@ def generate_scene_artworks(
     scenes: list[dict[str, Any]],
     art_dir: Path,
     steps: int = 6,
+    visual_style: dict[str, str] | None = None,
 ) -> list[dict[str, Any]]:
     if art_dir.exists():
         for old in art_dir.glob("scene_*"):
@@ -99,6 +91,15 @@ def generate_scene_artworks(
     if not accounts:
         raise RuntimeError("Cloudflare credentials missing! Refusing to use random stock photos.")
 
+    style_suffix = (visual_style or {}).get("prompt_suffix") or DEFAULT_STYLE_SUFFIX
+    episode_mood = _mood_rng.choice(EPISODE_COLOR_MOODS)
+    logger.info(
+        "Generating %d scenes with style='%s' | mood='%s'",
+        len(scenes),
+        (visual_style or {}).get("id", "default_35mm"),
+        episode_mood[:48],
+    )
+
     active_acc_idx = 0
     consecutive_429 = 0
     eff_steps = min(6, max(4, steps))
@@ -106,8 +107,8 @@ def generate_scene_artworks(
 
     for idx, sc in enumerate(scenes):
         copy_sc = dict(sc)
-        base_prompt = str(sc.get("image_prompt") or sc.get("narration") or "high-tech 3D animated scene").strip()
-        full_prompt = f"{base_prompt}, {STYLE_SUFFIX}"
+        base_prompt = str(sc.get("image_prompt") or sc.get("narration") or "cinematic documentary scene").strip()
+        full_prompt = f"{base_prompt}, {episode_mood}, {style_suffix}"
         fname = f"scene_{idx:02d}.jpg"
         dest = art_dir / fname
 
@@ -127,7 +128,7 @@ def generate_scene_artworks(
                     if len(raw) < 8_000:
                         raise ValueError("Generated image too small")
                     img_bytes = raw
-                    source_label = f"{acc_label} 3D-Anim FLUX ({use_steps}-step)"
+                    source_label = f"{acc_label} FLUX ({use_steps}-step)"
                     consecutive_429 = 0
                     break
                 except CloudflareQuotaExhausted as qexc:
@@ -160,7 +161,7 @@ def generate_scene_artworks(
             logger.info("Scene %d/%d ready via %s -> %s (%.1f KB)", idx + 1, len(scenes), source_label, fname, len(img_bytes) / 1024.0)
         else:
             copy_sc["art_source"] = "missing"
-            logger.error("Scene %d/%d AI generation failed (NO random stock fallback used).", idx + 1, len(scenes))
+            logger.error("Scene %d/%d AI generation failed across all %d Cloudflare account(s).", idx + 1, len(scenes), len(accounts))
         enriched.append(copy_sc)
 
     return enriched

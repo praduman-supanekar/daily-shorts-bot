@@ -1,14 +1,14 @@
-"""Zero-Cost Autonomous AI Channel CEO Agent: audits live Shorts (Keep / Rescue Re-title / Private or Delete) & tracks peak publish hours."""
+"""Zero-Cost Autonomous AI Channel CEO Agent: audits live Shorts (Keep / Safe Rescue Re-title / Private or Delete) & tracks peak publish hours."""
 
 from __future__ import annotations
 
-import json
 import os
-import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.anti_repetition import sanitize_title, sanitize_topic, validate_title_clean
+from src.llm_router import call_llm_json
 from src.upload_youtube import get_authenticated_service
 from src.utils import atomic_write_json, get_logger, safe_read_json
 
@@ -25,49 +25,47 @@ def _parse_iso(ts: str) -> datetime | None:
         return None
 
 
-def _rewrite_rescue_title(old_title: str, topic: str) -> str:
-    """Use Groq Free Tier to craft a higher-curiosity rescue title for an underperforming Short."""
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    fallback = f"STOP Falling For This {topic[:42].strip()} Trap! #Shorts"
-    if not api_key.startswith("gsk_"):
-        return fallback[:100]
+def _rewrite_rescue_title(old_title: str, topic: str) -> str | None:
+    """Use Gemini-First -> Groq Auto-Fallback router to craft a clean rescue title.
 
+    Returns None (skip retitle) if LLM is unavailable or output fails cleanliness check —
+    NEVER corrupts live YouTube titles with raw snake_case slugs or broken templates.
+    """
+    if not (os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("GROQ_API_KEY", "").strip()):
+        logger.warning("[CEO] No LLM API key available for rescue retitle — keeping existing title safely.")
+        return None
+
+    clean_topic = sanitize_topic(topic, title=old_title)
     prompt = (
-        f"You are a viral YouTube Shorts title optimizer.\n"
+        f"You are a viral YouTube Shorts documentary title optimizer for @PanchamDocs.\n"
         f"Old underperforming title: {old_title}\n"
-        f"Topic: {topic}\n"
-        f"Write ONE sharper, high-curiosity, honest American-English YouTube Shorts title (max 65 chars, end with #Shorts). "
-        f"Return ONLY the title text, no quotes."
+        f"Story subject: {clean_topic}\n"
+        f"Write ONE sharper, high-curiosity, honest American-English YouTube Shorts title "
+        f"(max 62 chars + ' #Shorts' at the end).\n"
+        f"STRICT RULES:\n"
+        f"- NEVER use underscores or snake_case slugs (no real_survival_miracles, etc.).\n"
+        f"- NEVER use 'STOP Falling For This ... Trap!'.\n"
+        f"Return ONLY valid JSON: {{\"title\": \"...\"}}"
     )
-    for model in ("openai/gpt-oss-20b", "llama-3.1-8b-instant"):
-        payload = json.dumps(
-            {
-                "model": model,
-                "messages": [{"role": "user", "content": prompt}],
-                "temperature": 0.8,
-                "max_tokens": 80,
-            }
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            "https://api.groq.com/openai/v1/chat/completions",
-            data=payload,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "User-Agent": "daily-shorts-bot/5.0",
-            },
-            method="POST",
+    try:
+        res = call_llm_json(
+            system_prompt="You are a YouTube Shorts documentary title specialist. Return ONLY valid JSON.",
+            user_prompt=prompt,
+            temperature=0.75,
+            max_tokens=180,
+            tag="ceo_rescue_title",
         )
-        try:
-            with urllib.request.urlopen(req, timeout=25) as resp:
-                txt = json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"].strip().strip('"')
-                if txt and len(txt) >= 12:
-                    if "#shorts" not in txt.lower():
-                        txt = f"{txt[:66].strip()} #Shorts"
-                    return txt[:100]
-        except Exception:
-            continue
-    return fallback[:100]
+        candidate = sanitize_title(str(res.get("title", "")))
+        ok, reason = validate_title_clean(candidate)
+        if not ok:
+            logger.warning("[CEO] Rescue title rejected (%s): %s", reason, candidate)
+            return None
+        if candidate.lower() == (old_title or "").strip().lower():
+            return None
+        return candidate
+    except Exception as exc:
+        logger.warning("[CEO] Rescue title LLM skipped safely (%s) — keeping existing title.", exc)
+        return None
 
 
 def evaluate_video_lifecycle(
@@ -139,7 +137,7 @@ def run_ceo_channel_audit(
     dry_run: bool = False,
     youtube_client: Any = None,
 ) -> dict[str, Any]:
-    """Execute daily autonomous channel management: rescue weak titles, archive/delete dead 14d+ flops, log all decisions."""
+    """Execute daily autonomous channel management: rescue weak titles safely, archive/delete dead 14d+ flops, log all decisions."""
     cfg = ceo_config or {}
     if not bool(cfg.get("enabled", True)):
         return {"actions": [], "summary": "CEO Agent disabled in config.", "peak_hour": recommend_peak_hour_utc(videos)}
@@ -187,6 +185,9 @@ def run_ceo_channel_audit(
         try:
             if decision == "RESCUE_RETITLE":
                 new_title = _rewrite_rescue_title(str(v.get("title", "")), str(v.get("topic", "")))
+                if not new_title:
+                    logger.info("[CEO] Skipped rescue retitle for %s (no clean upgrade generated).", vid)
+                    continue
                 cur = yt.videos().list(part="snippet", id=vid).execute()
                 items = cur.get("items", [])
                 if items:

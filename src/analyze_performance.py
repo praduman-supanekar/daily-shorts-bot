@@ -1,4 +1,4 @@
-"""Advanced Self-Improving YouTube Analytics Engine: safe JSON backup, engagement scoring, missing-vs-zero metric tracking, 80/20 exploit & Part-2."""
+"""Advanced Self-Improving YouTube Analytics Engine: safe JSON backup, engagement scoring, Pillar Rotation Guard, & Gemini/Groq Self-Critique."""
 
 from __future__ import annotations
 
@@ -11,13 +11,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.llm_router import call_llm_json
 from src.utils import atomic_write_json, get_logger, safe_read_json
 
 logger = get_logger("analytics")
 
 VIDEO_TYPES = {
     "genius_heists_escapes": "A real-world genius museum heist, clever con, or impossible prison escape with jaw-dropping tactical details.",
-    "real_survival_miracles": "A true human survival miracle against impossible odds (lost at sea, aviation emergency, mountain rescue) told with gripping tension.",
+    "real_survival_miracles": "A true human survival miracle against impossible odds (lost at sea, aviation emergency, desert/jungle rescue) told with gripping tension.",
     "historical_mysteries_treasures": "An unsolved historical mystery, lost gold treasure, or ancient engineering secret that still baffles modern experts.",
     "fbi_psychology_power": "A real FBI negotiation tactic, psychological mind-trick, or historical power law people can immediately recognize and use.",
     "mega_engineering_disasters": "A dramatic real-world skyscraper, bridge, ship, or space engineering failure caused by one tiny overlooked flaw.",
@@ -27,7 +28,7 @@ HOOK_STYLES = {
     "moment_of_crisis": "Drop straight into the exact second everything went wrong (e.g., 'At 17,000 feet, the cockpit window blew out').",
     "impossible_number": "Open with one mind-blowing real-world number or duration (e.g., '438 days lost at sea with zero food').",
     "unsolved_question": "Open with a chilling real mystery that still baffles experts today.",
-    "secret_mechanism": "Open by revealing one tiny overlooked detail (a 2-inch bolt, a 3-second pause) that changed everything.",
+    "secret_mechanism": "Open by revealing one tiny overlooked detail (a missing rivet, a 3-second pause) that changed everything.",
     "ticking_clock": "Open with an exact time and place right before an impossible heist, escape, or miracle unfolded.",
 }
 
@@ -139,9 +140,8 @@ def _evolve_strategy_memory(
     viewer_questions: list[str],
 ) -> dict[str, Any]:
     mem = load_strategy_memory(strategy_path)
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     measured = [v for v in videos if v.get("metrics_status") != "unavailable" and v.get("views") is not None]
-    if len(measured) < 2 or not api_key.startswith("gsk_"):
+    if len(measured) < 2 or not (os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("GROQ_API_KEY", "").strip()):
         return mem
 
     recent = measured[-10:]
@@ -162,58 +162,57 @@ Recent viewer questions in comments:
 Previous strategy rules:
 {json.dumps(mem, ensure_ascii=False)}
 
-Diagnose WHY lower-performing videos underperformed and WHY top videos won (consider engagement rate, not just views).
+Diagnose WHY lower-performing videos underperformed and WHY top videos won (consider engagement rate and topic diversity, not just views).
 Return strictly valid JSON with keys:
 - "do_rules": list of 3 concrete, actionable rules for today
 - "avoid_rules": list of 2 concrete mistakes/patterns to avoid
 - "next_experiment": 1 clear creative experiment to test next
 - "last_critique": 1-sentence honest diagnosis of the latest video's performance
 """
-    payload = json.dumps(
-        {
-            "model": "openai/gpt-oss-20b",
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.6,
-            "max_tokens": 600,
-        }
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "daily-shorts-bot/2.0",
-        },
-        method="POST",
-    )
     try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            raw = json.loads(resp.read().decode("utf-8"))["choices"][0]["message"]["content"]
-            s, e = raw.find("{"), raw.rfind("}")
-            updated = json.loads(raw[s : e + 1])
-            mem["iteration"] = int(mem.get("iteration", 0)) + 1
-            mem["do_rules"] = [str(x) for x in updated.get("do_rules", mem.get("do_rules", []))][:4]
-            mem["avoid_rules"] = [str(x) for x in updated.get("avoid_rules", mem.get("avoid_rules", []))][:3]
-            mem["next_experiment"] = str(updated.get("next_experiment", mem.get("next_experiment", "")))[:200]
-            mem["last_critique"] = str(updated.get("last_critique", ""))[:220]
-            mem["updated_at"] = datetime.now(timezone.utc).isoformat()
-            atomic_write_json(strategy_path, mem)
-            logger.info("Self-Critique #%d: %s", mem["iteration"], mem["last_critique"])
+        updated = call_llm_json(
+            system_prompt="You are a YouTube Shorts growth analyst. Return ONLY valid JSON.",
+            user_prompt=prompt,
+            temperature=0.6,
+            max_tokens=700,
+            tag="strategy_critique",
+        )
+        mem["iteration"] = int(mem.get("iteration", 0)) + 1
+        mem["do_rules"] = [str(x) for x in updated.get("do_rules", mem.get("do_rules", []))][:4]
+        mem["avoid_rules"] = [str(x) for x in updated.get("avoid_rules", mem.get("avoid_rules", []))][:3]
+        mem["next_experiment"] = str(updated.get("next_experiment", mem.get("next_experiment", "")))[:200]
+        mem["last_critique"] = str(updated.get("last_critique", ""))[:220]
+        mem["updated_at"] = datetime.now(timezone.utc).isoformat()
+        atomic_write_json(strategy_path, mem)
+        logger.info("Self-Critique #%d: %s", mem["iteration"], mem["last_critique"])
     except Exception as exc:
         logger.warning("Self-Critique skipped: %s", exc)
     return mem
 
 
-def _pick_winner_bandit(keys: list[str], scores_map: dict[str, list[float]], exploit_prob: float = 0.80) -> tuple[str, dict[str, float]]:
+def _pick_winner_bandit(
+    keys: list[str],
+    scores_map: dict[str, list[float]],
+    exploit_prob: float = 0.55,
+    recent_used: list[str] | None = None,
+) -> tuple[str, dict[str, float]]:
+    """Anti-repetition bandit: NEVER picks the exact same pillar/hook 2 runs in a row."""
     avgs = {k: (sum(scores_map[k]) / len(scores_map[k]) if scores_map[k] else 0.0) for k in keys}
-    untested = [k for k in keys if not scores_map[k]]
+    last_key = recent_used[-1] if recent_used else None
+    last_two = set(recent_used[-2:]) if recent_used else set()
+
+    eligible = [k for k in keys if k != last_key] or list(keys)
+    # Prefer keys not used in the last 2 runs if possible
+    fresh_pool = [k for k in eligible if k not in last_two] or eligible
+
+    untested = [k for k in fresh_pool if not scores_map[k]]
     if untested:
         return untested[0], avgs
-    best = max(keys, key=lambda k: avgs[k])
+
+    best = max(eligible, key=lambda k: avgs[k])
     if random.random() < exploit_prob and avgs[best] > 0:
         return best, avgs
-    others = [k for k in keys if k != best] or keys
+    others = [k for k in fresh_pool if k != best] or fresh_pool
     return random.choice(others), avgs
 
 
@@ -236,7 +235,6 @@ def analyze_channel_performance(
                 continue
             st = api_stats.get(vid) or _fetch_public_views_fallback(vid)
             if st is None:
-                # Explicitly distinguish missing metrics from actual zero values
                 v["metrics_status"] = "unavailable"
                 v["last_checked"] = now_iso
                 continue
@@ -260,17 +258,27 @@ def analyze_channel_performance(
 
     type_scores: dict[str, list[float]] = {k: [] for k in VIDEO_TYPES}
     hook_scores: dict[str, list[float]] = {k: [] for k in HOOK_STYLES}
+    recent_types: list[str] = []
+    recent_hooks: list[str] = []
     for v in videos:
+        vt, hs = v.get("video_type"), v.get("hook_style")
+        if vt in VIDEO_TYPES:
+            recent_types.append(vt)
+        if hs in HOOK_STYLES:
+            recent_hooks.append(hs)
         if v.get("metrics_status") == "unavailable":
             continue
-        vt, hs = v.get("video_type"), v.get("hook_style")
         if vt in type_scores:
             type_scores[vt].append(float(v.get("score", 0.0)))
         if hs in hook_scores:
             hook_scores[hs].append(float(v.get("score", 0.0)))
 
-    chosen_type, type_avgs = _pick_winner_bandit(list(VIDEO_TYPES.keys()), type_scores, exploit_prob=0.80)
-    chosen_hook, hook_avgs = _pick_winner_bandit(list(HOOK_STYLES.keys()), hook_scores, exploit_prob=0.80)
+    chosen_type, type_avgs = _pick_winner_bandit(
+        list(VIDEO_TYPES.keys()), type_scores, exploit_prob=0.55, recent_used=recent_types
+    )
+    chosen_hook, hook_avgs = _pick_winner_bandit(
+        list(HOOK_STYLES.keys()), hook_scores, exploit_prob=0.55, recent_used=recent_hooks
+    )
 
     part2_target = None
     view_counts = [int(v["views"]) for v in videos if isinstance(v.get("views"), (int, float)) and int(v["views"]) > 0]
@@ -323,9 +331,11 @@ def analyze_channel_performance(
     }
     atomic_write_json(report_path, report)
 
+    human_pillar = chosen_type.replace("_", " ").title()
+    human_hook = chosen_hook.replace("_", " ").title()
     lines = [
-        f"TODAY'S MANDATORY VIDEO TYPE ({chosen_type}): {VIDEO_TYPES[chosen_type]}",
-        f"TODAY'S MANDATORY SHOCKING HOOK ({chosen_hook}): {HOOK_STYLES[chosen_hook]}",
+        f"TODAY'S MANDATORY VIDEO PILLAR ({human_pillar}): {VIDEO_TYPES[chosen_type]}",
+        f"TODAY'S MANDATORY SHOCKING HOOK ({human_hook}): {HOOK_STYLES[chosen_hook]}",
     ]
     if mem.get("do_rules"):
         lines.append("EVOLVING WINNING RULES (FOLLOW THESE):")
@@ -340,7 +350,7 @@ def analyze_channel_performance(
         lines.extend(f"  ? {q}" for q in viewer_questions[:3])
     if part2_target:
         lines.append(
-            f"VIRAL PART-2 MODE: '{part2_target['topic']}' hit {part2_target.get('views', 0)} views! Make a sister Part-2 deep dive."
+            f"VIRAL PART-2 MODE: '{part2_target['topic']}' hit {part2_target.get('views', 0)} views! Make a sister Part-2 deep dive on a DIFFERENT angle."
         )
 
     return {

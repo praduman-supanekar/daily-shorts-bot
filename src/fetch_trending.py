@@ -1,10 +1,9 @@
-"""USA Trending Documentary Intelligence + Daily Viral Ideas + SEO Tags & Hashtags Agent (100% ₹0)."""
+"""USA Trending Documentary Intelligence + Daily Viral Ideas + SEO Tags & Hashtags Agent (100% ₹0, Gemini/Groq Router + Title Sanitizer)."""
 
 from __future__ import annotations
 
 import email.utils
 import html
-import json
 import os
 import re
 import urllib.request
@@ -13,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.anti_repetition import HARD_COOLDOWN_ENTITIES, sanitize_title, validate_title_clean
+from src.llm_router import call_llm_json
 from src.utils import atomic_write_json, get_logger
 
 logger = get_logger("usa_trend_agent")
@@ -146,16 +147,19 @@ def score_topic_item(item: dict[str, Any], now_utc: datetime | None = None) -> f
 
 
 def is_duplicate_topic(title: str, used_topics: list[str]) -> bool:
+    title_l = (title or "").lower()
+    if any(ent in title_l for ent in HARD_COOLDOWN_ENTITIES):
+        return True
     used_lower = " ".join(used_topics[-80:]).lower()
     stop = {
         "after", "about", "their", "with", "from", "that", "this", "have", "will",
         "more", "what", "your", "story", "history", "world", "found", "years",
     }
-    words = [w for w in re.findall(r"[a-z]{4,}", title.lower()) if w not in stop]
+    words = [w for w in re.findall(r"[a-z]{4,}", title_l) if w not in stop]
     if not words:
         return False
     overlap = sum(1 for w in words if w in used_lower)
-    return overlap >= 3
+    return overlap >= 2
 
 
 def fetch_usa_google_trends(limit: int = 10) -> list[str]:
@@ -163,7 +167,7 @@ def fetch_usa_google_trends(limit: int = 10) -> list[str]:
     try:
         req = urllib.request.Request(
             USA_GOOGLE_TRENDS_RSS,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; PanchamDocsBot/15.0)"},
+            headers={"User-Agent": "Mozilla/5.0 (compatible; PanchamDocsBot/16.0)"},
         )
         with urllib.request.urlopen(req, timeout=12) as resp:
             root = ET.fromstring(resp.read())
@@ -202,7 +206,7 @@ def fetch_trending_items(
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; PanchamDocsBot/15.0)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; PanchamDocsBot/16.0)"},
             )
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_bytes = resp.read()
@@ -263,44 +267,20 @@ def fetch_trending_headlines(
     return "\n".join(lines)
 
 
-def _groq_seo_json(prompt: str) -> dict[str, Any] | None:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key.startswith("gsk_"):
+def _seo_llm_json(prompt: str) -> dict[str, Any] | None:
+    if not (os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("GROQ_API_KEY", "").strip()):
         return None
-    for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"):
-        body_obj: dict[str, Any] = {
-            "model": model,
-            "messages": [
-                {
-                    "role": "system",
-                    "content": "You are a USA YouTube Shorts Viral SEO & Hashtag Specialist. Return ONLY valid JSON.",
-                },
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.4,
-            "max_tokens": 2200,
-        }
-        if "gpt-oss" in model:
-            body_obj["reasoning_effort"] = "low"
-        req = urllib.request.Request(
-            "https://api.groq.com/openai/v1/chat/completions",
-            data=json.dumps(body_obj).encode("utf-8"),
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "User-Agent": "daily-shorts-bot/15.0",
-            },
-            method="POST",
+    try:
+        return call_llm_json(
+            system_prompt="You are a USA YouTube Shorts Viral SEO & Hashtag Specialist. Return ONLY valid JSON.",
+            user_prompt=prompt,
+            temperature=0.45,
+            max_tokens=1600,
+            tag="usa_seo_agent",
         )
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                raw = json.loads(resp.read().decode("utf-8"))["choices"][0]["message"].get("content") or ""
-                s, e = raw.find("{"), raw.rfind("}")
-                if s != -1 and e > s:
-                    return json.loads(re.sub(r",\s*([}\]])", r"\1", raw[s : e + 1]), strict=False)
-        except Exception as exc:
-            logger.warning("[USA-SEO-Agent] model %s skipped: %s", model, exc)
-    return None
+    except Exception as exc:
+        logger.warning("[USA-SEO-Agent] LLM skipped safely: %s", exc)
+        return None
 
 
 def optimize_viral_tags_and_hashtags(
@@ -308,10 +288,11 @@ def optimize_viral_tags_and_hashtags(
     pillar: str = "untold_docs",
     trending_context: str = "",
 ) -> dict[str, Any]:
-    """Dedicated Viral SEO Agent: upgrades Title, 15 USA Search Tags, and 12-15 Targeted Hashtags."""
+    """Dedicated Viral SEO Agent: upgrades Title, 15 USA Search Tags, and 12-15 Targeted Hashtags with Title Sanitizer."""
+    human_pillar = (pillar or "untold_docs").replace("_", " ").title()
     prompt = f"""Optimize this USA/Global YouTube Short's metadata for maximum Shorts feed reach & search discovery!
 
-PILLAR: {pillar}
+PILLAR: {human_pillar}
 CURRENT TITLE: {meta.get('title', '')}
 TOPIC: {meta.get('topic', '')}
 SCRIPT:
@@ -321,7 +302,7 @@ USA TRENDING CONTEXT:
 {trending_context[:500]}
 
 RULES:
-1. "title": High-CTR curiosity-gap title (max 62 chars + " #Shorts" at the end). NO clickbait lies.
+1. "title": High-CTR curiosity-gap title (max 62 chars + " #Shorts" at the end). NO clickbait lies. NEVER use underscores or snake_case slugs.
 2. "tags": Exactly 15 high-search USA YouTube keyword tags (mix of specific story keywords, documentary terms, and Shorts discovery tags; NO # symbol).
 3. "hashtags": Exactly 12-14 targeted hashtags starting with # (always include #Shorts, #YouTubeShorts, #TrueStory, #Documentary, #PanchamDocs + 7-9 exact topic/pillar hashtags).
 4. "hook_description": 2 punchy sentences summarizing the suspense + 1 comment question (NO hashtags here, we append them cleanly).
@@ -329,15 +310,18 @@ RULES:
 Return ONLY valid JSON:
 {{"title": "...", "tags": ["..."], "hashtags": ["#Shorts", "..."], "hook_description": "..."}}"""
 
-    seo = _groq_seo_json(prompt)
+    seo = _seo_llm_json(prompt)
     if not seo:
+        meta["title"] = sanitize_title(str(meta.get("title", "")), fallback_headline=str(meta.get("hook_headline", "")))
         return meta
 
-    new_title = str(seo.get("title", "")).strip()
-    if new_title and len(new_title) >= 12:
-        if "#shorts" not in new_title.lower():
-            new_title = f"{new_title[:66].strip()} #Shorts"
-        meta["title"] = new_title[:100]
+    new_title = sanitize_title(str(seo.get("title", "")), fallback_headline=str(meta.get("title", "")))
+    ok, reason = validate_title_clean(new_title)
+    if ok:
+        meta["title"] = new_title
+    else:
+        logger.warning("[USA-SEO-Agent] Rejected unclean SEO title (%s): %s", reason, new_title)
+        meta["title"] = sanitize_title(str(meta.get("title", "")), fallback_headline=str(meta.get("hook_headline", "")))
 
     raw_tags = [str(t).strip().lstrip("#") for t in (seo.get("tags") or []) if str(t).strip()]
     if len(raw_tags) >= 8:
