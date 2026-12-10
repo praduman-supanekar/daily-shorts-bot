@@ -219,5 +219,44 @@ class TestV165PanchamDocsAntiSlop(unittest.TestCase):
                     os.environ[k] = v
 
 
+    def test_v166_sweet_spot_word_cap_and_no_subscribe_outro(self):
+        from src.generate_script import _trim_script_words
+        from src.stage_managers import _check_script_hard_rules
+
+        long_script = " ".join(["Word"] * 190) + "."
+        trimmed = _trim_script_words(long_script)
+        self.assertLessEqual(len(trimmed.split()), 140)
+
+        good_script = (
+            "At 3:07 AM in Boston, two fake police officers knocked on a museum side door and walked out with five hundred million dollars in art. "
+            "Security guards followed every protocol on paper, except one detail did not match the night log. "
+            "Inside the Dutch Room, the thieves spent eighty-one minutes calmly cutting thirteen paintings from their heavy gold frames while ignoring even more expensive masterpieces right beside them. "
+            "Wait, investigators later discovered the rear alley door was unlocked twenty minutes before the knock. "
+            "That single unlogged entry changed museum alarm standards across the United States forever, leaving behind the empty frames that still explain why every guard now checks the badge before opening the door."
+        )
+        self.assertEqual(_check_script_hard_rules(good_script), [])
+
+        outro_script = good_script + " Subscribe for more untold stories!"
+        fixes = _check_script_hard_rules(outro_script)
+        self.assertTrue(any("seamless loop" in f.lower() for f in fixes))
+
+
+    def test_v166_flaw_hunter_and_outro_stripper_kill_yes_or_no_subscribe(self):
+        from src.flaw_hunter_fixer_agents import _local_hard_flaws
+        from src.generate_script import _strip_robotic_outro
+
+        dirty = (
+            "At 3:07 AM in Boston, two fake police officers walked into a museum and vanished with priceless art. "
+            "One unlogged door entry changed museum security forever. "
+            "Yes or no and subscribe for more!"
+        )
+        cleaned = _strip_robotic_outro(dirty)
+        self.assertNotIn("subscribe", cleaned.lower())
+        self.assertNotIn("yes or no", cleaned.lower())
+
+        script_flaws, _ = _local_hard_flaws({"script": dirty, "scenes": []})
+        self.assertTrue(any("yes or no" in f.lower() or "subscribe" in f.lower() for f in script_flaws))
+
+
 if __name__ == "__main__":
     unittest.main()
