@@ -1,66 +1,56 @@
 {
-  "schema_version": "6.0.1-repetition-guard",
-  "updated_utc": "2026-12-09T11:01:14Z",
+  "schema_version": "6.1.0-antislop-bridge",
+  "updated_utc": "2026-12-10T11:01:14Z",
   "channel": "PanchamDocs",
-  "confidence": 0.5,
-  "confidence_reason": "very small sample (<3 videos)",
+  "confidence": 0.9,
+  "confidence_reason": "10 videos baseline",
   "latest_verdict": "NORMAL",
-  "latest_views": 12,
-  "avg_views": 806.0,
+  "slop_risk": "HIGH",
+  "latest_views": 2,
+  "avg_views": 75.9,
+  "banned_topics": [
+    "everest",
+    "sherpa",
+    "days",
+    "survives",
+    "real_survival_miracles",
+    "fbi_psychology_power"
+  ],
   "winner_hooks": [],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real",
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real"
+    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real",
+    "CEO Watchdog: Stop repeating overused terms (everest, sherpa, days, survives) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles, fbi_psychology_power).",
+    "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
   ],
+  "radar_hint": "He Fell With A Collapsing Skyscraper 😱",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "STRICT DO-NOT-REPEAT BAN (STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa S). Why We Stay When We Should Leave 😢",
+    "recommended_angle": "He Fell With A Collapsing Skyscraper 😱",
     "top_outliers": [
       {
-        "title": "Why We Stay When We Should Leave 😢",
-        "views": 5957600,
-        "views_per_hour": 147101.2,
-        "outlier_multiplier": 3.28,
+        "title": "He Fell With A Collapsing Skyscraper 😱",
+        "views": 5556501,
+        "views_per_hour": 127735.7,
+        "outlier_multiplier": 28.24,
+        "source_handle": "@ZackDFilms"
+      },
+      {
+        "title": "How This Machine Made Tiny Portraits 🤔",
+        "views": 3933403,
+        "views_per_hour": 182949.0,
+        "outlier_multiplier": 19.99,
         "source_handle": "@ZackDFilms"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
   },
-  "packaging_rules": {
-    "mobile_title_max_chars": 42,
-    "banned_vague_words": [
-      "amazing",
-      "incredible",
-      "insane",
-      "crazy",
-      "ultimate",
-      "secret",
-      "mindblowing"
-    ],
-    "single_biggest_fix": "FORMAT: Repeated title/template — Auto-Ban active"
-  },
-  "repetition_guard": {
-    "status": "CRITICAL",
-    "banned_titles": [
-      "STOP Falling For This real_survival_miracles Trap!",
-      "STOP Falling For This historical_mysteries_treasures Trap!",
-      "Sherpa Survives 6 Days in Everest Whiteout Miracle",
-      "Sherpa Survives 6 Days in Everest Blizzard Miracle",
-      "Sherpa Lost 6 Days on Everest Blizzard Survives"
-    ],
-    "avoid_patterns": [
-      "stop falling for",
-      "falling for this",
-      "for this real",
-      "this real survival",
-      "real survival miracles",
-      "survival miracles trap"
-    ]
-  },
   "phase2_rules": [
     "Open with 0-2.5s Four-S curiosity hook",
     "Trigger visual punch-in at 3.0s and rehook at 20s",
-    "End with seamless loop or polarizing 1-line CTA"
+    "End with seamless loop or polarizing 1-line CTA",
+    "Rotate pillar, visual style, and voice every upload — zero consecutive repeats"
   ]
 }
