@@ -43,22 +43,22 @@ def _groq_json(prompt: str, max_tokens: int = 2400, tag: str = "board", system_p
 def _check_script_hard_rules(script: str) -> list[str]:
     words = script.split()
     fixes: list[str] = []
-    if len(words) < 140 or len(words) > 220:
-        fixes.append(f"Word count ({len(words)}) MUST be 160-200 words for a tight 60-90s documentary Short.")
+    if len(words) < 90 or len(words) > 145:
+        fixes.append(f"Word count ({len(words)}) MUST be 105-132 words for the 40-52s viral Shorts sweet spot.")
     if "—" in script or "–" in script:
         fixes.append("Forbidden em-dash/en-dash detected; replace with commas or periods.")
     if re.search(r"^(hey guys|hello everyone|welcome back|in this video|today we|did you know)", script.lower()):
         fixes.append("Weak generic opening! Start right inside the dramatic action in the first 2 seconds.")
-    if not any(k in script.lower() for k in ("comment", "subscribe")):
-        fixes.append("Missing spoken comment question + Subscribe CTA at the end.")
+    if re.search(r"\b(subscribe|follow for more|thanks for watching|comment below)\b", script.lower()):
+        fixes.append("Remove spoken subscribe/comment outro — use a seamless loop ending so viewers rewatch past 100% APV.")
     return fixes
 
 
 def _score_script_once(title: str, script: str, min_score: float) -> dict[str, Any] | None:
     words = script.split()
     prompt = f"""STAGE MANAGER 1 (CALIBRATED DOCUMENTARY SCRIPT CRITIC).
-Grade this 60-90s YouTube Short documentary script from 1.0 to 10.0 using this exact rubric:
-- 9.0 to 9.6: Instant 2-second visceral hook + specific real-world details (dates/years, real locations, exact numbers or mechanism) + rising tension & twist + punchy ending CTA.
+Grade this 40-52s YouTube Short documentary script from 1.0 to 10.0 using this exact rubric:
+- 9.0 to 9.6: Instant 2-second visceral hook + specific real-world details (dates/years, real locations, exact numbers or mechanism) + rising tension & twist + mini-hooks every 7-10s + seamless loop ending (no subscribe outro).
 - 8.5 to 8.9: Strong hook, concrete facts, solid pacing, only minor polish possible.
 - 7.5 to 8.4: Good concept, but hook is slightly slow, facts are somewhat vague, or middle tension dips.
 - Below 7.5: Generic outline, vague facts, or flat pacing.
@@ -95,8 +95,8 @@ MANDATORY UPGRADE RULES:
 2. Strengthen the opening 2-second hook with an exact clock time, date, number, or life-or-death stake.
 3. Replace vague statements with hyper-specific real documentary facts: exact year/date, real city/building, real names/roles, and exact physical mechanism.
 4. Keep escalating tension every 2 sentences with a real obstacle and a jaw-dropping twist.
-5. Keep length STRICTLY between 165 and 198 spoken words. NO em-dashes (—), NO en-dashes (–), NO semicolons, NO brackets.
-6. End with a natural spoken comment question + subscribe CTA (lowercase "yes or no", never ALL-CAPS).
+5. Keep length STRICTLY between 105 and 132 spoken words (40-52s sweet spot). NO em-dashes (—), NO en-dashes (–), NO semicolons, NO brackets.
+6. End with a SEAMLESS LOOP connecting back to Sentence 1 — NEVER say subscribe, follow, or comment below in spoken narration.
 
 Return ONLY valid JSON:
 {{"title": "...", "hook_headline": "MAX 7 WORDS", "location_stamp": "CITY • YEAR", "script": "..."}}"""

@@ -116,7 +116,7 @@ EVALUATION CRITERIA:
 1. Strong 2-second opening hook (no 'Hey guys' or boring intro)?
 2. Hilarious, bizarre, engaging story that escalates smoothly from start to finish (NOT a boring finance lecture)?
 3. Does each scene's environment, character, and prop accurately match its sentence (no forced irrelevant buildings or props)?
-4. Ends with a punchy YES/NO comment question + Subscribe CTA?
+4. Ends with a clean seamless loop payoff (ZERO spoken 'yes or no' or 'subscribe' outro)?
 
 Approve if overall quality score >= {min_score} out of 10 and there are no major script/number mismatches.
 Return ONLY strictly valid JSON:

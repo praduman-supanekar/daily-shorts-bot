@@ -83,16 +83,16 @@ def _local_hard_flaws(meta: dict[str, Any]) -> tuple[list[str], list[dict[str, A
 
     script = str(meta.get("script", "")).strip()
     words = script.split()
-    if len(words) < 150 or len(words) > 210:
-        script_flaws.append(f"Script word count is {len(words)}; keep strictly between 165-198 spoken words.")
+    if len(words) < 90 or len(words) > 145:
+        script_flaws.append(f"Script word count is {len(words)}; keep strictly between 105-132 spoken words (40-52s sweet spot).")
     if "—" in script or "–" in script or ";" in script:
         script_flaws.append("Contains TTS-breaking em-dash, en-dash, or semicolon; use commas/periods.")
     if re.search(r"\b(YES|NO)\b", script):
         script_flaws.append("Contains ALL-CAPS YES/NO; lowercase to 'yes' / 'no' for natural TTS.")
     if re.search(r"^(hey guys|hello everyone|welcome back|in this video|today we|did you know)", script.lower()):
         script_flaws.append("Weak generic opening; start inside the dramatic crisis in the first 2 seconds.")
-    if not any(k in script.lower() for k in ("comment", "subscribe")):
-        script_flaws.append("Missing spoken comment question + subscribe CTA at the end.")
+    if re.search(r"\b(subscribe|yes or no|comment below|follow for more|thanks for watching)\b", script.lower()):
+        script_flaws.append("Remove robotic spoken 'yes or no / subscribe / comment' outro; end with a clean seamless loop back to Sentence 1.")
 
     for i, sc in enumerate(meta.get("scenes", []), start=1):
         p = str(sc.get("image_prompt", "")).strip()
@@ -114,7 +114,7 @@ def agent_1_hunt_flaws(meta: dict[str, Any], target_score: float = 8.8) -> dict[
     )
 
     user_prompt = f"""AGENT 1 (FLAW HUNTER). Find the top flaws keeping this documentary Short below {target_score}/10. Do NOT rewrite.
-Check: (1) 2-sec visceral hook with time/number, (2) concrete real year/place/names/mechanism, (3) rising tension & punchy CTA, (4) visual prompt richness.
+Check: (1) 2-sec visceral hook with time/number, (2) concrete real year/place/names/mechanism, (3) mini-hooks every 7-10s & seamless loop ending (NO subscribe/yes-or-no outro), (4) visual prompt richness.
 
 TITLE: {meta.get('title', '')}
 SCRIPT:
@@ -177,8 +177,8 @@ Verdict: {flaw_report.get('verdict', '')}
 
 RULES:
 - Fix every flaw above with exact year/date, real location, real names, and concrete physical mechanism.
-- Strong 2-second crisis hook + rising twist + natural lowercase ending CTA ("Comment yes or no and subscribe...").
-- Strictly 165-198 spoken words. NO em-dashes, NO semicolons, NO brackets.
+- Strong 2-second crisis hook + mini-hooks every 7-10s + SEAMLESS LOOP ending (NEVER say "yes or no", "subscribe", or "comment below").
+- Strictly 105-132 spoken words (40-52s sweet spot). NO em-dashes, NO semicolons, NO brackets.
 
 Return ONLY JSON:
 {{"title": "...", "hook_headline": "MAX 7 WORDS", "location_stamp": "CITY • YEAR", "script": "..."}}"""
@@ -194,7 +194,7 @@ Return ONLY JSON:
             new_script = re.sub(r"\bYES\b", "yes", new_script)
             new_script = re.sub(r"\bNO\b", "no", new_script)
             wc = len(new_script.split())
-            if 145 <= wc <= 215:
+            if 90 <= wc <= 145:
                 meta["script"] = new_script
                 if fixed.get("title"):
                     t = str(fixed["title"]).strip()
