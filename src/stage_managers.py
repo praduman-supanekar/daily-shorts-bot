@@ -22,7 +22,7 @@ TEN_SPECIALIST_CRITICS = [
     "2. Cinematic Detail, Lighting & Realism Critic",
     "3. 2-Second Visceral Hook Critic",
     "4. Documentary Tension & Twist Escalation Critic",
-    "5. Pacing & 60-90s Word-Count Critic",
+    "5. Pacing & 40-52s Sweet-Spot Word-Count Critic",
     "6. Caption Precision & Zero-Duplicate Critic",
     "7. Visual Continuity Across Scenes Critic",
     "8. Audio Mood, Silence Drop & SFX Sync Critic",
@@ -248,7 +248,7 @@ def review_scenes_stage(
 
     fixes: list[str] = []
     if not scenes or len(scenes) < 10:
-        fixes.append(f"Only {len(scenes)} scenes — a 60-90s Fast-Cut Short requires 14-22 rapid 3-4s visual beats.")
+        fixes.append(f"Only {len(scenes)} scenes — a 40-52s Fast-Cut Short requires 10-16 rapid 3-4s visual beats.")
     weak = [i + 1 for i, s in enumerate(scenes) if len(str(s.get("image_prompt", "")).split()) < 14]
     if weak:
         fixes.append(f"Scenes {weak} have short/vague prompts (<14 words). Write 28-40 word literal cinematic prompts.")
@@ -277,8 +277,8 @@ def review_audio_captions_stage(audio_path: Path, captions: list[dict[str, Any]]
                     text=True,
                 ).strip()
             )
-            if dur < 52.0 or dur > 94.0:
-                fixes.append(f"Audio duration {dur:.1f}s outside strict 55s-92s (60-90s) Shorts window.")
+            if dur < 32.0 or dur > 62.0:
+                fixes.append(f"Audio duration {dur:.1f}s outside strict 32s-62s (40-52s sweet spot) Shorts window.")
         except Exception as exc:
             fixes.append(f"Audio ffprobe failed: {exc}")
 
