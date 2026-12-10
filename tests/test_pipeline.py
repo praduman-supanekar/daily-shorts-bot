@@ -258,5 +258,19 @@ class TestV165PanchamDocsAntiSlop(unittest.TestCase):
         self.assertTrue(any("yes or no" in f.lower() or "subscribe" in f.lower() for f in script_flaws))
 
 
+    def test_v166_audio_manager_accepts_45s_sweet_spot(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "voice.mp3"
+            f.write_bytes(b"0" * 30_000)
+            caps = [{"text": f"word{i}", "words": [{"word": f"word{i}"}]} for i in range(14)]
+            with patch("src.stage_managers.subprocess.check_output", return_value="45.4\n"):
+                res = review_audio_captions_stage(f, caps)
+                self.assertTrue(res["approved"], res)
+            with patch("src.stage_managers.subprocess.check_output", return_value="75.0\n"):
+                res_long = review_audio_captions_stage(f, caps)
+                self.assertFalse(res_long["approved"])
+
+
 if __name__ == "__main__":
     unittest.main()
