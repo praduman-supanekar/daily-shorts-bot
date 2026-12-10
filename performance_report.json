@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-09T12:46:03.869831+00:00",
-  "total_videos": 22,
-  "measured_videos": 22,
-  "total_views": 1143,
+  "updated_at": "2026-12-10T13:04:38.544590+00:00",
+  "total_videos": 23,
+  "measured_videos": 23,
+  "total_views": 1148,
   "total_likes": 68,
-  "total_comments": 13,
-  "best_video_type": "real_survival_miracles",
-  "today_video_type": "real_survival_miracles",
-  "best_hook_style": "unsolved_question",
-  "today_hook_style": "secret_mechanism",
-  "latest_ai_critique": "",
-  "next_experiment": "Test ticking-clock opening hook vs moment-of-crisis hook on real_survival_miracles.",
+  "total_comments": 10,
+  "best_video_type": "historical_mysteries_treasures",
+  "today_video_type": "fbi_psychology_power",
+  "best_hook_style": "impossible_number",
+  "today_hook_style": "impossible_number",
+  "latest_ai_critique": "The latest video underperformed because it lacked an immediate hook and visual urgency, resulting in low watch time and no comments.",
+  "next_experiment": "Create two versions of a real_survival_miracles Short: one opens with a ticking‑clock countdown overlay, the other opens with a sudden visual of the crisis (e.g., a blizzard hitting the camera), then ",
   "top_performing": [
     {
       "topic": "real_survival_miracles",
       "video_type": "real_survival_miracles",
-      "views": 407,
+      "views": 408,
       "likes": 30,
       "comments": 2,
-      "score": 1088.99,
+      "score": 1089.57,
       "metrics_status": "api_ok"
     },
     {
@@ -31,12 +31,12 @@
       "metrics_status": "api_ok"
     },
     {
-      "topic": "fbi_psychology_power",
-      "video_type": "fbi_psychology_power",
-      "views": 19,
-      "likes": 3,
+      "topic": "real_survival_miracles",
+      "video_type": "real_survival_miracles",
+      "views": 109,
+      "likes": 7,
       "comments": 1,
-      "score": 534.0,
+      "score": 418.31,
       "metrics_status": "api_ok"
     }
   ]

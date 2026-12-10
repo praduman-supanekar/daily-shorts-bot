@@ -1,14 +1,15 @@
 {
-  "iteration": 0,
+  "iteration": 1,
   "do_rules": [
-    "Open straight inside the crisis or mystery within the first 2 seconds.",
-    "Use real documented historical cases with vivid sensory details and rapid 3-4 second visual cuts."
+    "Start each Short with a 2‑second hook that shows the imminent danger or mystery (e.g., a flashing avalanche warning or a ticking bomb graphic).",
+    "Incorporate at least one rapid 3‑second cut showing a vivid, real‑world detail (e.g., close‑up of frost‑bitten gear or a cracked bolt) to keep visual momentum.",
+    "Add a clear, on‑screen question or prompt at the 4‑second mark to encourage comments (e.g., \"What would you do?\"), boosting engagement."
   ],
   "avoid_rules": [
-    "Never write finance/wallet banners or fake sci-fi inventions.",
-    "Never hold a single static image longer than 4.5 seconds."
+    "Avoid repetitive title phrasing that only swaps synonyms (e.g., multiple \"Sherpa Survives\" variants) which confuses the algorithm.",
+    "Do not let any static shot exceed 4.5 seconds; keep every frame moving to maintain watch‑through rates."
   ],
-  "next_experiment": "Test ticking-clock opening hook vs moment-of-crisis hook on real_survival_miracles.",
-  "last_critique": "",
-  "updated_at": ""
+  "next_experiment": "Create two versions of a real_survival_miracles Short: one opens with a ticking‑clock countdown overlay, the other opens with a sudden visual of the crisis (e.g., a blizzard hitting the camera), then ",
+  "last_critique": "The latest video underperformed because it lacked an immediate hook and visual urgency, resulting in low watch time and no comments.",
+  "updated_at": "2026-12-10T13:04:44.239468+00:00"
 }

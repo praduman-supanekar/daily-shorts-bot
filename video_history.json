@@ -21,7 +21,7 @@
       "likes": 0,
       "comments": 0,
       "score": 1.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-11-30T14:03:04.836436+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-07T12:46:03.993949+00:00"
@@ -47,7 +47,7 @@
       "likes": 2,
       "comments": 0,
       "score": 160.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-01T14:50:23.752403+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-08T12:46:00.873431+00:00"
@@ -69,11 +69,11 @@
         "video": 9.11
       },
       "metrics_status": "api_ok",
-      "views": 407,
+      "views": 408,
       "likes": 30,
       "comments": 2,
-      "score": 1088.99,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "score": 1089.57,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "P9zSM15ipDQ",
@@ -96,7 +96,7 @@
       "likes": 13,
       "comments": 0,
       "score": 569.2,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "rb1LtiPUaPs",
@@ -119,7 +119,7 @@
       "likes": 2,
       "comments": 0,
       "score": 168.56,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-02T15:00:59.977882+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-09T12:46:05.385962+00:00"
@@ -145,7 +145,7 @@
       "likes": 0,
       "comments": 0,
       "score": 12.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-02T15:00:59.977882+00:00",
       "ceo_status": "privated",
       "ceo_action_at": "2026-12-09T12:46:05.385962+00:00"
@@ -171,8 +171,10 @@
       "likes": 1,
       "comments": 0,
       "score": 114.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
-      "rescued_at": "2026-12-02T15:00:59.977882+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
+      "rescued_at": "2026-12-02T15:00:59.977882+00:00",
+      "ceo_status": "privated",
+      "ceo_action_at": "2026-12-10T13:04:44.241716+00:00"
     },
     {
       "video_id": "WnWlUDsEcHk",
@@ -195,8 +197,10 @@
       "likes": 0,
       "comments": 0,
       "score": 10.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
-      "rescued_at": "2026-12-03T12:46:09.006581+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
+      "rescued_at": "2026-12-03T12:46:09.006581+00:00",
+      "ceo_status": "privated",
+      "ceo_action_at": "2026-12-10T13:04:44.241716+00:00"
     },
     {
       "video_id": "WtX1jXAdMEc",
@@ -219,7 +223,7 @@
       "likes": 1,
       "comments": 0,
       "score": 115.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-04T12:46:05.803752+00:00"
     },
     {
@@ -243,7 +247,7 @@
       "likes": 0,
       "comments": 0,
       "score": 0.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-04T12:46:05.803752+00:00"
     },
     {
@@ -267,7 +271,7 @@
       "likes": 2,
       "comments": 0,
       "score": 181.65,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-05T12:46:15.644169+00:00"
     },
     {
@@ -291,7 +295,7 @@
       "likes": 7,
       "comments": 1,
       "score": 418.31,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "KclbDGWFCbg",
@@ -312,9 +316,9 @@
       "metrics_status": "api_ok",
       "views": 36,
       "likes": 4,
-      "comments": 1,
-      "score": 487.11,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "comments": 0,
+      "score": 318.22,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-07T12:46:03.993949+00:00"
     },
     {
@@ -336,9 +340,9 @@
       "metrics_status": "api_ok",
       "views": 19,
       "likes": 3,
-      "comments": 1,
-      "score": 534.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "comments": 0,
+      "score": 304.0,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-08T12:46:00.873431+00:00"
     },
     {
@@ -360,16 +364,16 @@
       "metrics_status": "api_ok",
       "views": 3,
       "likes": 1,
-      "comments": 1,
-      "score": 328.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00",
+      "comments": 0,
+      "score": 98.0,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
       "rescued_at": "2026-12-09T12:46:05.385962+00:00"
     },
     {
       "video_id": "zQ60NLavMEQ",
       "url": "https://www.youtube.com/shorts/zQ60NLavMEQ",
       "topic": "fbi_psychology_power",
-      "title": "FBI Countdown Tactic That Cracked a 1975 Heist #Shorts",
+      "title": "How the FBI’s Countdown Trick Foiled a 1975 Bank Heist #Shorts",
       "video_type": "fbi_psychology_power",
       "hook_style": "unsolved_question",
       "uploaded_at": "2026-12-02T15:24:08.683635+00:00",
@@ -386,7 +390,8 @@
       "likes": 0,
       "comments": 1,
       "score": 233.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00",
+      "rescued_at": "2026-12-10T13:04:44.241716+00:00"
     },
     {
       "video_id": "2hs0vQGwpwg",
@@ -409,7 +414,7 @@
       "likes": 2,
       "comments": 1,
       "score": 340.24,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "R6VJABMQ4hY",
@@ -432,7 +437,7 @@
       "likes": 0,
       "comments": 1,
       "score": 248.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "gGJFlqeZSmU",
@@ -455,7 +460,7 @@
       "likes": 0,
       "comments": 1,
       "score": 234.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "RBjfMB45pIU",
@@ -478,7 +483,7 @@
       "likes": 0,
       "comments": 1,
       "score": 251.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "RDrkyW4Z61Q",
@@ -499,9 +504,9 @@
       "metrics_status": "api_ok",
       "views": 4,
       "likes": 0,
-      "comments": 1,
-      "score": 234.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "comments": 0,
+      "score": 4.0,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "1b2p0RUeHa8",
@@ -520,11 +525,11 @@
         "video": 8.99
       },
       "metrics_status": "api_ok",
-      "views": 13,
+      "views": 15,
       "likes": 0,
       "comments": 1,
-      "score": 243.0,
-      "last_checked": "2026-12-09T12:46:03.869831+00:00"
+      "score": 245.0,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
     },
     {
       "video_id": "MkiDy1DfdRQ",
@@ -541,6 +546,34 @@
         "scenes": 9.1,
         "audio": 9.5,
         "video": 8.99
+      },
+      "metrics_status": "api_ok",
+      "views": 2,
+      "likes": 0,
+      "comments": 1,
+      "score": 232.0,
+      "last_checked": "2026-12-10T13:04:38.544590+00:00"
+    },
+    {
+      "video_id": "KkwbBu21M4M",
+      "url": "https://www.youtube.com/shorts/KkwbBu21M4M",
+      "topic": "2015 FBI Hostage Negotiation Pause",
+      "title": "30‑Second Silence That Ended a 2015 Hostage Standoff #Shorts",
+      "video_type": "fbi_psychology_power",
+      "hook_style": "impossible_number",
+      "visual_style": "cinematic_35mm_doc",
+      "voice_profile": "brian_crisp",
+      "bgm_mood": "dark_investigation",
+      "vision_slop_risk": "skipped",
+      "uploaded_at": "2026-12-10T13:20:39.413873+00:00",
+      "privacy_status": "public",
+      "processing_status": "upload=processed, processing=succeeded",
+      "manager_scores": {
+        "script": 8.9,
+        "scenes": 9.1,
+        "audio": 9.5,
+        "video": 8.99,
+        "vision": 9.0
       },
       "metrics_status": "pending",
       "views": null,
