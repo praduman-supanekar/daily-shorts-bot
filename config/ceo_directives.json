@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-10T11:01:14Z",
+  "updated_utc": "2026-12-11T11:01:29Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "10 videos baseline",
+  "confidence_reason": "11 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 2,
-  "avg_views": 75.9,
+  "latest_views": 9,
+  "avg_views": 58.7,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -23,25 +23,19 @@
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real",
     "CEO Watchdog: Stop repeating overused terms (everest, sherpa, days, survives) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles, fbi_psychology_power).",
-    "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
+    "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
+    "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles)."
   ],
-  "radar_hint": "He Fell With A Collapsing Skyscraper 😱",
+  "radar_hint": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "He Fell With A Collapsing Skyscraper 😱",
+    "recommended_angle": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
     "top_outliers": [
       {
-        "title": "He Fell With A Collapsing Skyscraper 😱",
-        "views": 5556501,
-        "views_per_hour": 127735.7,
-        "outlier_multiplier": 28.24,
-        "source_handle": "@ZackDFilms"
-      },
-      {
-        "title": "How This Machine Made Tiny Portraits 🤔",
-        "views": 3933403,
-        "views_per_hour": 182949.0,
-        "outlier_multiplier": 19.99,
+        "title": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
+        "views": 4921910,
+        "views_per_hour": 134846.8,
+        "outlier_multiplier": 3.6,
         "source_handle": "@ZackDFilms"
       }
     ],
