@@ -1,15 +1,15 @@
 {
-  "iteration": 1,
+  "iteration": 2,
   "do_rules": [
-    "Start each Short with a 2‑second hook that shows the imminent danger or mystery (e.g., a flashing avalanche warning or a ticking bomb graphic).",
-    "Incorporate at least one rapid 3‑second cut showing a vivid, real‑world detail (e.g., close‑up of frost‑bitten gear or a cracked bolt) to keep visual momentum.",
-    "Add a clear, on‑screen question or prompt at the 4‑second mark to encourage comments (e.g., \"What would you do?\"), boosting engagement."
+    "Begin every Short with a 2‑second high‑impact visual hook that instantly signals danger or mystery, such as a flashing avalanche alert or a countdown timer overlay",
+    "Insert a rapid 3‑second close‑up cut of a critical detail (e.g., a frost‑bitten glove, a cracked bolt, or a trembling hand) right after the hook to maintain momentum",
+    "At the 4‑second mark display a bold on‑screen question or call‑to‑action like “What would you do?” to spark comments and boost engagement"
   ],
   "avoid_rules": [
-    "Avoid repetitive title phrasing that only swaps synonyms (e.g., multiple \"Sherpa Survives\" variants) which confuses the algorithm.",
-    "Do not let any static shot exceed 4.5 seconds; keep every frame moving to maintain watch‑through rates."
+    "Stop producing multiple titles that only swap synonyms like “Sherpa Survives…”, which confuses the algorithm and dilutes relevance",
+    "Do not let any static shot linger longer than 4.5 seconds; static frames kill watch‑through rates"
   ],
-  "next_experiment": "Create two versions of a real_survival_miracles Short: one opens with a ticking‑clock countdown overlay, the other opens with a sudden visual of the crisis (e.g., a blizzard hitting the camera), then ",
-  "last_critique": "The latest video underperformed because it lacked an immediate hook and visual urgency, resulting in low watch time and no comments.",
-  "updated_at": "2026-12-10T13:04:44.239468+00:00"
+  "next_experiment": "Test two variants of a real_survival_miracles Short: one opens with a ticking‑clock countdown overlay synced to the impending storm, the other opens with an abrupt blizzard‑hit visual that obscures th",
+  "last_critique": "The latest video lacked an immediate, urgent hook and visual urgency, causing low watch time and zero comments",
+  "updated_at": "2026-12-11T12:46:19.946281+00:00"
 }

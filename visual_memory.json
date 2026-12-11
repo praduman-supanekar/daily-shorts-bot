@@ -1,5 +1,5 @@
 {
-  "generation": 24,
+  "generation": 25,
   "master_visual_rules": [
     "Map real‑time wind velocity data from on‑set anemometers to the volumetric mist shader's vorticity field, causing gust‑driven ribbons of fog that swirl organically around moving subjects.",
     "Synchronize the camera's ISO sensitivity to ambient light fluctuations measured by HDR photometers, automatically raising ISO in deep shadows to preserve grain texture and lowering it in highlights to retain crisp detail.",
@@ -14,5 +14,5 @@
     "Avoid rapid aperture shape changes that could induce mechanical stress on the lens diaphragm beyond manufacturer specifications."
   ],
   "latest_upgrade_note": "Added temperature‑responsive vapor diffusion and velocity‑based depth‑of‑field to deepen atmospheric realism while safeguarding hardware limits.",
-  "updated_at": "2026-12-10T13:08:29.860656+00:00"
+  "updated_at": "2026-12-11T12:50:41.683986+00:00"
 }
