@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-11T11:01:29Z",
+  "updated_utc": "2026-12-12T11:00:55Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "11 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 9,
-  "avg_views": 58.7,
+  "latest_views": 37,
+  "avg_views": 58.9,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -26,16 +26,23 @@
     "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles)."
   ],
-  "radar_hint": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
+  "radar_hint": "How A Man In The Middle Attack Works 😨",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
+    "recommended_angle": "How A Man In The Middle Attack Works 😨",
     "top_outliers": [
       {
-        "title": "Who Would Be Liable For The Orangutan’s Throw? 🤔",
-        "views": 4921910,
-        "views_per_hour": 134846.8,
-        "outlier_multiplier": 3.6,
+        "title": "How A Man In The Middle Attack Works 😨",
+        "views": 5600762,
+        "views_per_hour": 153445.5,
+        "outlier_multiplier": 4.01,
+        "source_handle": "@ZackDFilms"
+      },
+      {
+        "title": "How Street Gum Became Sneaker Soles 😮",
+        "views": 4942201,
+        "views_per_hour": 229869.8,
+        "outlier_multiplier": 3.54,
         "source_handle": "@ZackDFilms"
       }
     ],
