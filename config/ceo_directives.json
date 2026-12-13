@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-12T11:00:55Z",
+  "updated_utc": "2026-12-13T11:01:03Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "11 videos baseline",
+  "confidence_reason": "12 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 37,
-  "avg_views": 58.9,
+  "latest_views": 4,
+  "avg_views": 56.2,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -24,25 +24,26 @@
     "CEO Watchdog: Stop repeating overused terms (everest, sherpa, days, survives) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles, fbi_psychology_power).",
     "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
-    "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles)."
+    "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles).",
+    "CEO Watchdog: Stop repeating overused terms (sherpa, everest, days, survives) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "How A Man In The Middle Attack Works 😨",
+  "radar_hint": "The Chipotle Bowl Ordering Hack 😏",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "How A Man In The Middle Attack Works 😨",
+    "recommended_angle": "The Chipotle Bowl Ordering Hack 😏",
     "top_outliers": [
       {
-        "title": "How A Man In The Middle Attack Works 😨",
-        "views": 5600762,
-        "views_per_hour": 153445.5,
-        "outlier_multiplier": 4.01,
+        "title": "The Chipotle Bowl Ordering Hack 😏",
+        "views": 9676160,
+        "views_per_hour": 774092.8,
+        "outlier_multiplier": 7.0,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "How Street Gum Became Sneaker Soles 😮",
-        "views": 4942201,
-        "views_per_hour": 229869.8,
-        "outlier_multiplier": 3.54,
+        "title": "How Spies Hid Secrets In Chess Pieces 🧐",
+        "views": 3780315,
+        "views_per_hour": 103570.3,
+        "outlier_multiplier": 2.74,
         "source_handle": "@ZackDFilms"
       }
     ],
