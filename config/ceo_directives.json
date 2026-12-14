@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-13T11:01:03Z",
+  "updated_utc": "2026-12-14T11:01:22Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "12 videos baseline",
+  "confidence_reason": "13 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
   "latest_views": 4,
-  "avg_views": 56.2,
+  "avg_views": 52.3,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -34,16 +34,16 @@
     "top_outliers": [
       {
         "title": "The Chipotle Bowl Ordering Hack 😏",
-        "views": 9676160,
-        "views_per_hour": 774092.8,
-        "outlier_multiplier": 7.0,
+        "views": 27688402,
+        "views_per_hour": 758586.4,
+        "outlier_multiplier": 21.04,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "How Spies Hid Secrets In Chess Pieces 🧐",
-        "views": 3780315,
-        "views_per_hour": 103570.3,
-        "outlier_multiplier": 2.74,
+        "title": "Why Moms Are So Good At Finding Things 🤔",
+        "views": 5486094,
+        "views_per_hour": 135459.1,
+        "outlier_multiplier": 4.17,
         "source_handle": "@ZackDFilms"
       }
     ],
