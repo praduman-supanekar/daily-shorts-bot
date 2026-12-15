@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-14T11:01:22Z",
+  "updated_utc": "2026-12-15T11:01:02Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "13 videos baseline",
+  "confidence_reason": "14 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 4,
-  "avg_views": 52.3,
+  "latest_views": 11,
+  "avg_views": 49.6,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -25,25 +25,27 @@
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles, fbi_psychology_power).",
     "CEO Watchdog: 4 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles).",
-    "CEO Watchdog: Stop repeating overused terms (sherpa, everest, days, survives) seen in >=3 of last 10 uploads."
+    "CEO Watchdog: Stop repeating overused terms (sherpa, everest, days, survives) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: Stop repeating overused terms (sherpa, everest, survives, days) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
   ],
-  "radar_hint": "The Chipotle Bowl Ordering Hack 😏",
+  "radar_hint": "How Experience Keeps You One Step Ahead 😮",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "The Chipotle Bowl Ordering Hack 😏",
+    "recommended_angle": "How Experience Keeps You One Step Ahead 😮",
     "top_outliers": [
       {
-        "title": "The Chipotle Bowl Ordering Hack 😏",
-        "views": 27688402,
-        "views_per_hour": 758586.4,
-        "outlier_multiplier": 21.04,
+        "title": "How Experience Keeps You One Step Ahead 😮",
+        "views": 5756361,
+        "views_per_hour": 151483.2,
+        "outlier_multiplier": 4.21,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "Why Moms Are So Good At Finding Things 🤔",
-        "views": 5486094,
-        "views_per_hour": 135459.1,
-        "outlier_multiplier": 4.17,
+        "title": "Why Dirty Soap Still Cleans Your Hands 🤔",
+        "views": 4664219,
+        "views_per_hour": 115165.9,
+        "outlier_multiplier": 3.41,
         "source_handle": "@ZackDFilms"
       }
     ],
