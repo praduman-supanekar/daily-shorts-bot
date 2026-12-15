@@ -1,15 +1,15 @@
 {
-  "iteration": 5,
+  "iteration": 6,
   "do_rules": [
-    "Start each Short with a 2‑second high‑impact visual hook that shows imminent danger (e.g., avalanche flash, bolt snapping, timer ticking) to boost initial retention",
-    "At seconds 3‑4 overlay a bold on‑screen question or CTA like “What would you do?” while showing a close‑up of the core element to provoke comments",
-    "Limit every static shot to ≤4.5 seconds and cut to a new angle or motion exactly at the 4.5‑second mark to keep watch‑through high"
+    "Begin every Short with a 2‑second high‑impact visual hook that instantly shows danger (e.g., avalanche flash, bolt snapping, timer counting down) to capture attention in the first 2 seconds",
+    "At seconds 3‑4 overlay a bold, capitalized on‑screen question or CTA such as “What would you do?” while zooming on the core element to drive comments and increase engagement rate",
+    "Cut to a new angle or add motion exactly at the 4.5‑second mark; never let a static shot exceed 4.5 seconds to maintain high audience retention"
   ],
   "avoid_rules": [
-    "Reuse near‑identical titles, thumbnails, or phrasing across multiple Sherpa survival Shorts, which confuses the algorithm",
-    "Include any static or slow‑moving shot longer than 4.5 seconds, which drops audience retention"
+    "Do not reuse near‑identical titles, thumbnails, or phrasing across multiple Sherpa survival Shorts; each must have distinct wording and visual branding",
+    "Avoid any static or slow‑moving shot longer than 4.5 seconds, which causes drop‑off in watch‑through"
   ],
-  "next_experiment": "Create two variants of a real_survival_miracles Short: Variant A opens with a ticking‑clock countdown overlay synced to an approaching storm; Variant B opens with an abrupt blizzard‑hit visual followe",
+  "next_experiment": "Produce two variants of a real_survival_miracles Short: Variant A opens with a ticking‑clock countdown overlay synced to an approaching storm, Variant B opens with an abrupt blizzard‑hit visual follow",
   "last_critique": "The latest video lacked an immediate, urgent visual hook, resulting in low watch time and no comments",
-  "updated_at": "2026-12-14T13:01:10.232554+00:00"
+  "updated_at": "2026-12-15T12:46:22.085560+00:00"
 }
