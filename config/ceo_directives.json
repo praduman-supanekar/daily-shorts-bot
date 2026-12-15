@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-15T11:01:02Z",
+  "updated_utc": "2026-12-15T16:31:11Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "14 videos baseline",
+  "confidence_reason": "15 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 11,
-  "avg_views": 49.6,
+  "latest_views": 16,
+  "avg_views": 46.3,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -36,16 +36,16 @@
     "top_outliers": [
       {
         "title": "How Experience Keeps You One Step Ahead 😮",
-        "views": 5756361,
-        "views_per_hour": 151483.2,
-        "outlier_multiplier": 4.21,
+        "views": 5871721,
+        "views_per_hour": 134982.1,
+        "outlier_multiplier": 5.55,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "Why Dirty Soap Still Cleans Your Hands 🤔",
-        "views": 4664219,
-        "views_per_hour": 115165.9,
-        "outlier_multiplier": 3.41,
+        "title": "The Subscriber 😨 (ask AI)",
+        "views": 3114347,
+        "views_per_hour": 124573.9,
+        "outlier_multiplier": 2.94,
         "source_handle": "@ZackDFilms"
       }
     ],
