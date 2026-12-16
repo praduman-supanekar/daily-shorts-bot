@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-15T16:31:11Z",
+  "updated_utc": "2026-12-16T11:01:27Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "15 videos baseline",
-  "latest_verdict": "NORMAL",
+  "latest_verdict": "HIT (2x+)",
   "slop_risk": "HIGH",
-  "latest_views": 16,
-  "avg_views": 46.3,
+  "latest_views": 151,
+  "avg_views": 56.1,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -16,7 +16,9 @@
     "real_survival_miracles",
     "fbi_psychology_power"
   ],
-  "winner_hooks": [],
+  "winner_hooks": [
+    "Amber Room Mystery: Nazi Loot Vanishes in 1945 #"
+  ],
   "avoid_lessons": [
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real",
@@ -29,26 +31,11 @@
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest, survives, days) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
   ],
-  "radar_hint": "How Experience Keeps You One Step Ahead 😮",
+  "radar_hint": "Test high-curiosity angle around: how does, what happens if",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "How Experience Keeps You One Step Ahead 😮",
-    "top_outliers": [
-      {
-        "title": "How Experience Keeps You One Step Ahead 😮",
-        "views": 5871721,
-        "views_per_hour": 134982.1,
-        "outlier_multiplier": 5.55,
-        "source_handle": "@ZackDFilms"
-      },
-      {
-        "title": "The Subscriber 😨 (ask AI)",
-        "views": 3114347,
-        "views_per_hour": 124573.9,
-        "outlier_multiplier": 2.94,
-        "source_handle": "@ZackDFilms"
-      }
-    ],
+    "recommended_angle": "Test high-curiosity angle around: how does, what happens if",
+    "top_outliers": [],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
   },
   "phase2_rules": [
