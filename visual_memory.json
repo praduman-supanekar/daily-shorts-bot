@@ -1,18 +1,14 @@
 {
-  "generation": 29,
+  "generation": 30,
   "master_visual_rules": [
-    "Map real‑time wind velocity data from on‑set anemometers to the volumetric mist shader's vorticity field, causing gust‑driven ribbons of fog that swirl organically around moving subjects.",
-    "Synchronize the camera's ISO sensitivity to ambient light fluctuations measured by HDR photometers, automatically raising ISO in deep shadows to preserve grain texture and lowering it in highlights to retain crisp detail.",
-    "Link the actor's heart‑rate variability (HRV) to subtle chromatic aberration offsets in the lens, widening the effect during peaks of adrenaline to intensify emotional tension.",
-    "Integrate a micro‑particle diffusion layer that reacts to temperature gradients captured by on‑set thermal cameras, adding fine, heat‑visible vapor trails that dissolve as the scene cools.",
-    "Employ a dynamic depth‑of‑field engine that modulates aperture blade shape in real time based on the subject's motion velocity, sharpening fast movement while softly blurring slower gestures for cinematic emphasis."
+    "Capture real‑time barometric pressure data from on‑set sensors and feed it into the volumetric mist shader's density parameter, allowing altitude‑driven fog thickness that thickens as the aircraft descends into the mountain valleys.",
+    "Map the pilot's breath CO₂ sensor readings to a subtle edge‑glow on the mist particles, creating faint, breathing‑synchronized luminescence that accentuates the harsh alpine cold.",
+    "Synchronize the camera's rolling shutter timing with the aircraft's propeller RPM data, generating a micro‑strobe effect that adds kinetic texture to rotating blades without compromising motion fidelity."
   ],
   "visual_avoid_rules": [
-    "Prevent any biometric‑driven parameter from exceeding the physical limits of the lens hardware, avoiding over‑exposure or sensor clipping.",
-    "Disallow mist shader updates that bypass the established collision mesh, ensuring fog never penetrates solid objects.",
-    "Prohibit temperature‑driven vapor trails from intersecting with reflective surfaces in a way that creates unrealistic specular artifacts.",
-    "Avoid rapid aperture shape changes that could induce mechanical stress on the lens diaphragm beyond manufacturer specifications."
+    "Do not allow pressure‑driven mist density to exceed the shader's maximum opacity threshold, preventing total scene blackout.",
+    "Prevent CO₂‑linked edge‑glow from spilling onto non‑mist surfaces, avoiding unintended halo artifacts on actors or equipment."
   ],
-  "latest_upgrade_note": "Added temperature‑responsive vapor diffusion and velocity‑based depth‑of‑field to deepen atmospheric realism while safeguarding hardware limits.",
-  "updated_at": "2026-12-15T12:51:36.061102+00:00"
+  "latest_upgrade_note": "Integrated atmospheric pressure and breath analytics to dynamically thicken fog and add breath‑linked luminescence, deepening immersion while safeguarding exposure and artifact limits.",
+  "updated_at": "2026-12-16T12:51:17.568001+00:00"
 }
