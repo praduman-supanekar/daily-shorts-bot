@@ -1,14 +1,15 @@
 {
-  "generation": 30,
+  "generation": 31,
   "master_visual_rules": [
-    "Capture real‑time barometric pressure data from on‑set sensors and feed it into the volumetric mist shader's density parameter, allowing altitude‑driven fog thickness that thickens as the aircraft descends into the mountain valleys.",
-    "Map the pilot's breath CO₂ sensor readings to a subtle edge‑glow on the mist particles, creating faint, breathing‑synchronized luminescence that accentuates the harsh alpine cold.",
-    "Synchronize the camera's rolling shutter timing with the aircraft's propeller RPM data, generating a micro‑strobe effect that adds kinetic texture to rotating blades without compromising motion fidelity."
+    "Integrate real‑time ambient temperature data from on‑set thermocouples into the volumetric fog's scattering coefficient, causing colder air to produce finer, denser mist that reacts to the aircraft's descent speed.",
+    "Map the pilot's heart‑rate variability (HRV) to a subtle pulse‑frequency modulation of the mist's edge‑glow intensity, creating a living, breathing atmosphere that tightens during high‑tension moments.",
+    "Synchronize drone‑mounted Lidar depth scans with the camera's focus pull, enabling adaptive depth‑of‑field that sharpens foreground details while gracefully blurring distant mountain silhouettes in response to terrain contours."
   ],
   "visual_avoid_rules": [
-    "Do not allow pressure‑driven mist density to exceed the shader's maximum opacity threshold, preventing total scene blackout.",
-    "Prevent CO₂‑linked edge‑glow from spilling onto non‑mist surfaces, avoiding unintended halo artifacts on actors or equipment."
+    "Never allow temperature‑driven scattering to exceed the fog's maximum scattering limit, preventing loss of scene clarity.",
+    "Restrict HRV‑linked glow modulation to mist particles only, avoiding any spill onto solid surfaces or actor skin.",
+    "Ensure Lidar‑driven focus adjustments remain within the lens's optical sweet spot to prevent unwanted soft‑focus artifacts."
   ],
-  "latest_upgrade_note": "Integrated atmospheric pressure and breath analytics to dynamically thicken fog and add breath‑linked luminescence, deepening immersion while safeguarding exposure and artifact limits.",
-  "updated_at": "2026-12-16T12:51:17.568001+00:00"
+  "latest_upgrade_note": "Added temperature‑responsive fog scattering and heart‑rate‑driven luminescence, plus adaptive Lidar‑based depth‑of‑field for richer, reactive atmospheric depth.",
+  "updated_at": "2026-12-17T12:50:30.350604+00:00"
 }

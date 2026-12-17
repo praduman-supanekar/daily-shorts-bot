@@ -1,15 +1,15 @@
 {
-  "iteration": 7,
+  "iteration": 8,
   "do_rules": [
-    "Start every Short with a 2‑second high‑impact visual hook that shows immediate danger (e.g., avalanche flash, bolt snapping, timer counting down) and sync it to a loud, attention‑grabbing sound effect.",
-    "At seconds 3‑4 overlay a bold, capitalized on‑screen question or CTA (e.g., “WHAT WOULD YOU DO?”) while zooming on the core element to provoke comments and boost engagement.",
-    "Introduce a new camera angle, rapid motion, or visual cut exactly at 4.5 seconds; never let any static shot exceed that duration."
+    "Begin each Short with a 2‑second visual hook that shows imminent danger (e.g., a looming avalanche, a bolt about to snap, a timer counting down) paired with a sharp, high‑volume sound effect to capture attention instantly",
+    "At 3‑4 seconds overlay a bold, all‑caps question or CTA like “WHAT WOULD YOU DO?” while zooming on the key element to drive comments and boost engagement",
+    "Add a dynamic camera move or cut at exactly 4.5 seconds—such as a rapid pan, a quick POV shift, or a split‑second freeze‑frame—to prevent any static shot from exceeding the allowed duration"
   ],
   "avoid_rules": [
-    "Reusing near‑identical titles, thumbnails, or phrasing across multiple Sherpa survival Shorts; each must have unique wording and visual branding.",
-    "Any static or slow‑moving shot longer than 4.5 seconds, which leads to audience drop‑off."
+    "Repeating similar titles, thumbnail layouts, or phrasing across multiple real_survival_miracles Shorts, which causes audience fatigue and reduces click‑through rates",
+    "Leaving any shot static for longer than 4.5 seconds, leading to early drop‑off and low watch‑time"
   ],
-  "next_experiment": "Create two variants of a real_survival_miracles Short: Variant A opens with a ticking‑clock countdown overlay synced to an approaching storm, Variant B opens with an abrupt blizzard‑hit visual followe",
-  "last_critique": "The latest video lacked an immediate, urgent visual hook, causing low watch time and zero comments.",
-  "updated_at": "2026-12-16T12:46:13.222046+00:00"
+  "next_experiment": "Produce two variants of a real_survival_miracles Short: Variant A opens with a ticking‑clock countdown overlay synced to an approaching storm, Variant B opens with an abrupt blizzard‑hit visual follow",
+  "last_critique": "The latest video lacked an immediate, urgent visual hook, resulting in low watch time and zero comments",
+  "updated_at": "2026-12-17T12:46:25.405996+00:00"
 }
