@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-16T11:01:27Z",
+  "updated_utc": "2026-12-17T11:01:32Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "15 videos baseline",
-  "latest_verdict": "HIT (2x+)",
+  "confidence_reason": "16 videos baseline",
+  "latest_verdict": "NORMAL",
   "slop_risk": "HIGH",
-  "latest_views": 151,
-  "avg_views": 56.1,
+  "latest_views": 7,
+  "avg_views": 53.3,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -29,13 +29,29 @@
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles).",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest, days, survives) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest, survives, days) seen in >=3 of last 10 uploads.",
-    "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style."
+    "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
+    "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "Test high-curiosity angle around: how does, what happens if",
+  "radar_hint": "How The Hollow Mask Illusion Works 😐",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "Test high-curiosity angle around: how does, what happens if",
-    "top_outliers": [],
+    "recommended_angle": "How The Hollow Mask Illusion Works 😐",
+    "top_outliers": [
+      {
+        "title": "How The Hollow Mask Illusion Works 😐",
+        "views": 5411674,
+        "views_per_hour": 133621.6,
+        "outlier_multiplier": 19.37,
+        "source_handle": "@ZackDFilms"
+      },
+      {
+        "title": "His Gumbo Routine That Led To A Rescue 😥",
+        "views": 2397029,
+        "views_per_hour": 62260.5,
+        "outlier_multiplier": 8.58,
+        "source_handle": "@ZackDFilms"
+      }
+    ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
   },
   "phase2_rules": [
