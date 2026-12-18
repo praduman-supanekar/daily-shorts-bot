@@ -1,15 +1,15 @@
 {
-  "generation": 31,
+  "generation": 32,
   "master_visual_rules": [
-    "Integrate real‑time ambient temperature data from on‑set thermocouples into the volumetric fog's scattering coefficient, causing colder air to produce finer, denser mist that reacts to the aircraft's descent speed.",
-    "Map the pilot's heart‑rate variability (HRV) to a subtle pulse‑frequency modulation of the mist's edge‑glow intensity, creating a living, breathing atmosphere that tightens during high‑tension moments.",
-    "Synchronize drone‑mounted Lidar depth scans with the camera's focus pull, enabling adaptive depth‑of‑field that sharpens foreground details while gracefully blurring distant mountain silhouettes in response to terrain contours."
+    "Introduce micro‑particle dust scattering seeded by real‑time wind velocity data from on‑set anemometers, allowing gust‑driven light shafts to ripple through the fog and accentuate the aircraft's turbulence.",
+    "Map the cockpit's ambient sound pressure level (SPL) to a dynamic chromatic aberration offset on the periphery of the frame, subtly warping edges during roar‑intense moments for heightened visceral tension.",
+    "Utilize the drone’s infrared thermal map to drive a low‑frequency pulsating rim‑light on the aircraft’s metal skin, making heat signatures glow faintly and synchronize with engine thrust changes."
   ],
   "visual_avoid_rules": [
-    "Never allow temperature‑driven scattering to exceed the fog's maximum scattering limit, preventing loss of scene clarity.",
-    "Restrict HRV‑linked glow modulation to mist particles only, avoiding any spill onto solid surfaces or actor skin.",
-    "Ensure Lidar‑driven focus adjustments remain within the lens's optical sweet spot to prevent unwanted soft‑focus artifacts."
+    "Prevent dust scattering from saturating the image histogram; maintain highlight headroom to avoid blown‑out highlights.",
+    "Limit chromatic aberration intensity to sub‑pixel displacement to keep faces and text legible.",
+    "Ensure thermal rim‑light does not bleed onto surrounding fog particles, preserving mist clarity."
   ],
-  "latest_upgrade_note": "Added temperature‑responsive fog scattering and heart‑rate‑driven luminescence, plus adaptive Lidar‑based depth‑of‑field for richer, reactive atmospheric depth.",
-  "updated_at": "2026-12-17T12:50:30.350604+00:00"
+  "latest_upgrade_note": "Added wind‑driven dust shafts, sound‑linked peripheral warping, and thermal rim‑lighting for a hyper‑responsive, multi‑sensor atmospheric depth.",
+  "updated_at": "2026-12-18T12:51:10.584567+00:00"
 }
