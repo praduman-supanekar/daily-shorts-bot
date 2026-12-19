@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-18T11:01:29Z",
+  "updated_utc": "2026-12-19T11:01:46Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "16 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 27,
-  "avg_views": 54.6,
+  "latest_views": 2,
+  "avg_views": 52.7,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -32,24 +32,24 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "شاهد كيف يحول الجسم الطعام الي براز _ How does the body turn food into poops",
+  "radar_hint": "What Too Much Tuna Does To Your Body 😱",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "شاهد كيف يحول الجسم الطعام الي براز _ How does the body turn food into poops",
+    "recommended_angle": "What Too Much Tuna Does To Your Body 😱",
     "top_outliers": [
       {
-        "title": "شاهد كيف يحول الجسم الطعام الي براز _ How does the body turn food into poops",
-        "views": 19840661,
-        "views_per_hour": 215425.2,
-        "outlier_multiplier": 161.12,
-        "source_handle": "UCLPShh_f73oTwsiMZehv1DQ"
+        "title": "What Too Much Tuna Does To Your Body 😱",
+        "views": 4040552,
+        "views_per_hour": 104949.4,
+        "outlier_multiplier": 27.0,
+        "source_handle": "@ZackDFilms"
       },
       {
-        "title": "How Does This Work?! 😳",
-        "views": 7385776,
-        "views_per_hour": 41261.3,
-        "outlier_multiplier": 59.98,
-        "source_handle": "UCsPip2-75hLORgqooGoPFgw"
+        "title": "Husband Builds Rotating House For His Wife 🤯",
+        "views": 3632033,
+        "views_per_hour": 99507.8,
+        "outlier_multiplier": 24.27,
+        "source_handle": "@ZackDFilms"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
