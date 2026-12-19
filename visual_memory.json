@@ -1,15 +1,15 @@
 {
-  "generation": 32,
+  "generation": 33,
   "master_visual_rules": [
-    "Introduce micro‑particle dust scattering seeded by real‑time wind velocity data from on‑set anemometers, allowing gust‑driven light shafts to ripple through the fog and accentuate the aircraft's turbulence.",
-    "Map the cockpit's ambient sound pressure level (SPL) to a dynamic chromatic aberration offset on the periphery of the frame, subtly warping edges during roar‑intense moments for heightened visceral tension.",
-    "Utilize the drone’s infrared thermal map to drive a low‑frequency pulsating rim‑light on the aircraft’s metal skin, making heat signatures glow faintly and synchronize with engine thrust changes."
+    "Integrate real‑time volumetric rain particle simulation driven by on‑set hygrometer data, allowing each droplet to refract light shafts and create micro‑lens flares that interact with the dust shafts for layered depth.",
+    "Map the aircraft's engine torque sensor output to a subtle, per‑frame micro‑glitch in the lens flare bloom intensity, making thrust surges visually pulse the surrounding light.",
+    "Use a dual‑polarizer rig to capture and composite polarized skylight reflections on the water surface, then feed the polarization angle into a shader that adds a faint iridescent sheen to fog particles, enhancing atmospheric texture."
   ],
   "visual_avoid_rules": [
-    "Prevent dust scattering from saturating the image histogram; maintain highlight headroom to avoid blown‑out highlights.",
-    "Limit chromatic aberration intensity to sub‑pixel displacement to keep faces and text legible.",
-    "Ensure thermal rim‑light does not bleed onto surrounding fog particles, preserving mist clarity."
+    "Do not exceed 0.8 stops of additional exposure when adding rain refractions to preserve highlight headroom.",
+    "Keep polarization‑induced color shifts below 2 nm to avoid distracting color banding on skin tones.",
+    "Prevent rain‑generated lens flares from overlapping on-screen subtitles or lower‑third graphics."
   ],
-  "latest_upgrade_note": "Added wind‑driven dust shafts, sound‑linked peripheral warping, and thermal rim‑lighting for a hyper‑responsive, multi‑sensor atmospheric depth.",
-  "updated_at": "2026-12-18T12:51:10.584567+00:00"
+  "latest_upgrade_note": "Added sensor‑driven rain volumetrics and polarized sheen to deepen atmospheric realism while safeguarding image clarity.",
+  "updated_at": "2026-12-19T12:51:15.956240+00:00"
 }
