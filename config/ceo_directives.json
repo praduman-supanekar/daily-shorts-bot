@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-19T11:01:46Z",
+  "updated_utc": "2026-12-20T11:01:40Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "16 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 2,
-  "avg_views": 52.7,
+  "latest_views": 49,
+  "avg_views": 54.6,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -32,23 +32,23 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "What Too Much Tuna Does To Your Body 😱",
+  "radar_hint": "How The Krukenberg Hand Surgery Works 🤨",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "What Too Much Tuna Does To Your Body 😱",
+    "recommended_angle": "How The Krukenberg Hand Surgery Works 🤨",
     "top_outliers": [
       {
-        "title": "What Too Much Tuna Does To Your Body 😱",
-        "views": 4040552,
-        "views_per_hour": 104949.4,
-        "outlier_multiplier": 27.0,
+        "title": "How The Krukenberg Hand Surgery Works 🤨",
+        "views": 5152810,
+        "views_per_hour": 133839.2,
+        "outlier_multiplier": 35.74,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "Husband Builds Rotating House For His Wife 🤯",
-        "views": 3632033,
-        "views_per_hour": 99507.8,
-        "outlier_multiplier": 24.27,
+        "title": "Tortoise Gets A 3D-Printed Shell 😮",
+        "views": 4084089,
+        "views_per_hour": 100841.7,
+        "outlier_multiplier": 28.33,
         "source_handle": "@ZackDFilms"
       }
     ],
