@@ -1,15 +1,15 @@
 {
-  "generation": 33,
+  "generation": 34,
   "master_visual_rules": [
-    "Integrate real‑time volumetric rain particle simulation driven by on‑set hygrometer data, allowing each droplet to refract light shafts and create micro‑lens flares that interact with the dust shafts for layered depth.",
-    "Map the aircraft's engine torque sensor output to a subtle, per‑frame micro‑glitch in the lens flare bloom intensity, making thrust surges visually pulse the surrounding light.",
-    "Use a dual‑polarizer rig to capture and composite polarized skylight reflections on the water surface, then feed the polarization angle into a shader that adds a faint iridescent sheen to fog particles, enhancing atmospheric texture."
+    "Deploy a high‑resolution anamorphic lens array with variable squeeze ratios, feeding real‑time distortion data into a GPU‑accelerated shader that morphs the anamorphic bokeh shape to echo the ship's rolling motion, adding kinetic depth to night‑sea sequences.",
+    "Integrate a LiDAR‑derived depth map of the harbor set to drive a volumetric fog scattering algorithm, causing fog density to increase proportionally with distance from the camera and subtly reveal hidden hull details as the light sweeps across.",
+    "Synchronize the ship's hull strain gauge telemetry with a per‑frame micro‑tilt of the camera rig, producing a barely perceptible wobble that mirrors structural stress, enhancing immersion without breaking steadiness."
   ],
   "visual_avoid_rules": [
-    "Do not exceed 0.8 stops of additional exposure when adding rain refractions to preserve highlight headroom.",
-    "Keep polarization‑induced color shifts below 2 nm to avoid distracting color banding on skin tones.",
-    "Prevent rain‑generated lens flares from overlapping on-screen subtitles or lower‑third graphics."
+    "Do not allow lens distortion modulation to exceed 0.5% of the original anamorphic field to keep edges sharp.",
+    "Maintain fog scattering color temperature within ±15 K of the ambient moonlight to avoid unnatural hue shifts.",
+    "Ensure camera micro‑tilt never surpasses 0.2 degrees to prevent viewer disorientation."
   ],
-  "latest_upgrade_note": "Added sensor‑driven rain volumetrics and polarized sheen to deepen atmospheric realism while safeguarding image clarity.",
-  "updated_at": "2026-12-19T12:51:15.956240+00:00"
+  "latest_upgrade_note": "Added telemetry‑driven anamorphic distortion, LiDAR fog depth, and hull‑stress camera tilt for hyper‑realistic, immersive maritime storytelling.",
+  "updated_at": "2026-12-20T12:50:01.734238+00:00"
 }
