@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-20T11:01:40Z",
+  "updated_utc": "2026-12-21T11:01:16Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "16 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 49,
-  "avg_views": 54.6,
+  "latest_views": 56,
+  "avg_views": 58.4,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -32,23 +32,23 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "How The Krukenberg Hand Surgery Works 🤨",
+  "radar_hint": "The White Death Of The Winter War 😮",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "How The Krukenberg Hand Surgery Works 🤨",
+    "recommended_angle": "The White Death Of The Winter War 😮",
     "top_outliers": [
       {
-        "title": "How The Krukenberg Hand Surgery Works 🤨",
-        "views": 5152810,
-        "views_per_hour": 133839.2,
-        "outlier_multiplier": 35.74,
+        "title": "The White Death Of The Winter War 😮",
+        "views": 4424553,
+        "views_per_hour": 205793.2,
+        "outlier_multiplier": 37.13,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "Tortoise Gets A 3D-Printed Shell 😮",
-        "views": 4084089,
-        "views_per_hour": 100841.7,
-        "outlier_multiplier": 28.33,
+        "title": "How Tarantula Hairs Can Blind You 😵",
+        "views": 3320191,
+        "views_per_hour": 86238.7,
+        "outlier_multiplier": 27.86,
         "source_handle": "@ZackDFilms"
       }
     ],
