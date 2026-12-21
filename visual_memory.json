@@ -1,15 +1,15 @@
 {
-  "generation": 34,
+  "generation": 35,
   "master_visual_rules": [
-    "Deploy a high‑resolution anamorphic lens array with variable squeeze ratios, feeding real‑time distortion data into a GPU‑accelerated shader that morphs the anamorphic bokeh shape to echo the ship's rolling motion, adding kinetic depth to night‑sea sequences.",
-    "Integrate a LiDAR‑derived depth map of the harbor set to drive a volumetric fog scattering algorithm, causing fog density to increase proportionally with distance from the camera and subtly reveal hidden hull details as the light sweeps across.",
-    "Synchronize the ship's hull strain gauge telemetry with a per‑frame micro‑tilt of the camera rig, producing a barely perceptible wobble that mirrors structural stress, enhancing immersion without breaking steadiness."
+    "Overlay a real‑time hyperspectral camera feed onto the anamorphic pipeline, mapping subtle material reflectance shifts (metal hull, water surface, night‑time fabric) to dynamic color grading curves for hyper‑accurate texture fidelity.",
+    "Deploy a GPU‑accelerated photon‑mapping pass that uses the LiDAR depth map to calculate per‑pixel caustic light scattering on the sea foam, enhancing the interplay of moonlight and fog with physically correct luminance.",
+    "Link the ship's acoustic vibration telemetry to a micro‑shutter speed modulation, subtly varying exposure per frame to simulate the visual tremor of structural resonance without breaking overall steadiness."
   ],
   "visual_avoid_rules": [
-    "Do not allow lens distortion modulation to exceed 0.5% of the original anamorphic field to keep edges sharp.",
-    "Maintain fog scattering color temperature within ±15 K of the ambient moonlight to avoid unnatural hue shifts.",
-    "Ensure camera micro‑tilt never surpasses 0.2 degrees to prevent viewer disorientation."
+    "Do not let hyperspectral color shifts exceed a 2 % delta from the baseline lunar palette to preserve natural night ambience.",
+    "Restrict photon‑mapping sample count to avoid exceeding 0.3 % frame time overhead, preventing motion‑blur artifacts.",
+    "Keep micro‑shutter speed variance within ±0.05 ms to avoid flicker perception."
   ],
-  "latest_upgrade_note": "Added telemetry‑driven anamorphic distortion, LiDAR fog depth, and hull‑stress camera tilt for hyper‑realistic, immersive maritime storytelling.",
-  "updated_at": "2026-12-20T12:50:01.734238+00:00"
+  "latest_upgrade_note": "Integrated hyperspectral grading, photon‑mapped caustics, and telemetry‑driven shutter modulation for ultra‑rich, immersive maritime night scenes.",
+  "updated_at": "2026-12-21T12:51:39.990477+00:00"
 }

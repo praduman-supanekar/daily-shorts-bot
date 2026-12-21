@@ -1,15 +1,15 @@
 {
-  "iteration": 11,
+  "iteration": 12,
   "do_rules": [
-    "Start every real_survival_miracles Short with a 2‑second high‑contrast visual of the imminent danger (e.g., avalanche, crash, storm) combined with a loud, distinctive sound effect.",
-    "At 3‑4 seconds overlay a bold, ALL‑CAPS question or CTA (e.g., “WHAT WOULD YOU DO?”) while zooming tightly on the critical element to provoke comments.",
-    "Add a rapid cut or pan exactly at 4.5 seconds to maintain motion and prevent static frames."
+    "Begin every real_survival_miracles Short with a 2‑second high‑contrast visual of the imminent danger paired with a loud, distinctive sound effect, ensuring the danger is recognizable within the first frame.",
+    "At exactly 3‑4 seconds overlay a bold, ALL‑CAPS question or CTA (e.g., “WHAT WOULD YOU DO?”) while zooming tightly on the critical element to drive comments and likes.",
+    "Insert a rapid cut or pan at 4.5 seconds to keep motion continuous and prevent viewer drop‑off."
   ],
   "avoid_rules": [
-    "Do not reuse the same title phrasing, thumbnail layout, or visual hook across multiple real_survival_miracles Shorts.",
-    "Avoid any shot lasting longer than 4.5 seconds without motion, which causes early drop‑off."
+    "Do not reuse the same title phrasing, thumbnail layout, or visual hook across multiple real_survival_miracles Shorts; each must have a unique hook.",
+    "Avoid any static shot longer than 4.5 seconds without motion, as it leads to early audience abandonment."
   ],
-  "next_experiment": "Produce two side‑by‑side variants of a real_survival_miracles Short: Variant A opens with a countdown timer overlay synced to an approaching avalanche; Variant B opens with an abrupt blizzard impact a",
-  "last_critique": "The latest video lacked an immediate, urgent visual hook, resulting in low watch time and no comments.",
-  "updated_at": "2026-12-20T12:46:22.581526+00:00"
+  "next_experiment": "Create two side‑by‑side variants of a real_survival_miracles Short: Variant A opens with a countdown timer overlay synced to an approaching avalanche, Variant B opens with an abrupt blizzard impact fo",
+  "last_critique": "The latest video lacked an immediate, urgent visual hook, causing low watch time and no comments.",
+  "updated_at": "2026-12-21T12:46:28.747729+00:00"
 }
