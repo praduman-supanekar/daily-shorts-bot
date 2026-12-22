@@ -1,12 +1,12 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-21T11:01:16Z",
+  "updated_utc": "2026-12-22T11:01:16Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "16 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 56,
+  "latest_views": 26,
   "avg_views": 58.4,
   "banned_topics": [
     "everest",
@@ -32,23 +32,23 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "The White Death Of The Winter War 😮",
+  "radar_hint": "What Happens When You Push A Long Pencil? 🤯",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "The White Death Of The Winter War 😮",
+    "recommended_angle": "What Happens When You Push A Long Pencil? 🤯",
     "top_outliers": [
       {
-        "title": "The White Death Of The Winter War 😮",
-        "views": 4424553,
-        "views_per_hour": 205793.2,
-        "outlier_multiplier": 37.13,
+        "title": "What Happens When You Push A Long Pencil? 🤯",
+        "views": 4848931,
+        "views_per_hour": 124331.6,
+        "outlier_multiplier": 27.42,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "How Tarantula Hairs Can Blind You 😵",
-        "views": 3320191,
-        "views_per_hour": 86238.7,
-        "outlier_multiplier": 27.86,
+        "title": "Why Santa Stopped Eating Cookies 🤔",
+        "views": 3619979,
+        "views_per_hour": 219392.7,
+        "outlier_multiplier": 20.47,
         "source_handle": "@ZackDFilms"
       }
     ],
