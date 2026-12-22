@@ -1,15 +1,16 @@
 {
-  "generation": 35,
+  "generation": 36,
   "master_visual_rules": [
-    "Overlay a real‑time hyperspectral camera feed onto the anamorphic pipeline, mapping subtle material reflectance shifts (metal hull, water surface, night‑time fabric) to dynamic color grading curves for hyper‑accurate texture fidelity.",
-    "Deploy a GPU‑accelerated photon‑mapping pass that uses the LiDAR depth map to calculate per‑pixel caustic light scattering on the sea foam, enhancing the interplay of moonlight and fog with physically correct luminance.",
-    "Link the ship's acoustic vibration telemetry to a micro‑shutter speed modulation, subtly varying exposure per frame to simulate the visual tremor of structural resonance without breaking overall steadiness."
+    "Integrate a real‑time volumetric fog scattering module that samples the hyperspectral feed to tint fog layers with sub‑nanometer spectral variance, preserving the 2 % lunar palette delta while adding depth‑dependent translucency.",
+    "Apply a dual‑layer adaptive denoiser that leverages LiDAR‑derived surface normals to preserve high‑frequency caustic detail on sea foam while reducing photon‑mapping noise within the 0.3 % frame budget.",
+    "Synchronize the ship's structural vibration telemetry to a per‑pixel micro‑lens distortion map, creating a subtle, physically‑based wobble that stays within ±0.05 ms shutter variance and enhances the perception of resonance."
   ],
   "visual_avoid_rules": [
-    "Do not let hyperspectral color shifts exceed a 2 % delta from the baseline lunar palette to preserve natural night ambience.",
-    "Restrict photon‑mapping sample count to avoid exceeding 0.3 % frame time overhead, preventing motion‑blur artifacts.",
-    "Keep micro‑shutter speed variance within ±0.05 ms to avoid flicker perception."
+    "Do not exceed the hyperspectral color shift limit of 2 % overall scene luminance to maintain natural night ambience.",
+    "Prevent photon‑mapping sample count from surpassing the 0.3 % frame‑time overhead threshold.",
+    "Avoid any micro‑shutter speed variance beyond ±0.05 ms to eliminate flicker.",
+    "Do not allow volumetric fog density to surpass 0.12 % of total scene opacity, preserving scene clarity."
   ],
-  "latest_upgrade_note": "Integrated hyperspectral grading, photon‑mapped caustics, and telemetry‑driven shutter modulation for ultra‑rich, immersive maritime night scenes.",
-  "updated_at": "2026-12-21T12:51:39.990477+00:00"
+  "latest_upgrade_note": "Added hyperspectral‑driven volumetric fog and telemetry‑based micro‑lens distortion for richer depth, texture, and immersive resonance.",
+  "updated_at": "2026-12-22T12:50:34.962976+00:00"
 }
