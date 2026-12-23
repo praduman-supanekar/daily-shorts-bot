@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-22T11:01:16Z",
+  "updated_utc": "2026-12-23T11:01:05Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
-  "confidence_reason": "16 videos baseline",
+  "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 26,
-  "avg_views": 58.4,
+  "latest_views": 20,
+  "avg_views": 56.7,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -32,23 +32,23 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "What Happens When You Push A Long Pencil? 🤯",
+  "radar_hint": "Why Santa Stopped Eating Cookies 🤔",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "What Happens When You Push A Long Pencil? 🤯",
+    "recommended_angle": "Why Santa Stopped Eating Cookies 🤔",
     "top_outliers": [
       {
-        "title": "What Happens When You Push A Long Pencil? 🤯",
-        "views": 4848931,
-        "views_per_hour": 124331.6,
-        "outlier_multiplier": 27.42,
+        "title": "Why Santa Stopped Eating Cookies 🤔",
+        "views": 6993948,
+        "views_per_hour": 172690.1,
+        "outlier_multiplier": 37.5,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "Why Santa Stopped Eating Cookies 🤔",
-        "views": 3619979,
-        "views_per_hour": 219392.7,
-        "outlier_multiplier": 20.47,
+        "title": "How FNAF Was Invented 🤔",
+        "views": 6306571,
+        "views_per_hour": 293328.9,
+        "outlier_multiplier": 33.81,
         "source_handle": "@ZackDFilms"
       }
     ],
