@@ -1,16 +1,15 @@
 {
-  "generation": 36,
+  "generation": 37,
   "master_visual_rules": [
-    "Integrate a real‑time volumetric fog scattering module that samples the hyperspectral feed to tint fog layers with sub‑nanometer spectral variance, preserving the 2 % lunar palette delta while adding depth‑dependent translucency.",
-    "Apply a dual‑layer adaptive denoiser that leverages LiDAR‑derived surface normals to preserve high‑frequency caustic detail on sea foam while reducing photon‑mapping noise within the 0.3 % frame budget.",
-    "Synchronize the ship's structural vibration telemetry to a per‑pixel micro‑lens distortion map, creating a subtle, physically‑based wobble that stays within ±0.05 ms shutter variance and enhances the perception of resonance."
+    "Implement a hyperspectral-driven micro‑particle scattering layer on the ocean surface that reacts to real‑time wind telemetry, generating sub‑nanometer glitter speckles that preserve the 2 % lunar palette delta while adding 0.04 % additional scene luminance for richer sea‑foam texture.",
+    "Introduce a GPU‑accelerated, depth‑aware chromatic aberration rim around the ship's hull synced to structural vibration telemetry, staying within ±0.03 ms shutter variance to enhance resonance without flicker.",
+    "Add a dynamic, AI‑guided volumetric light shaft system that samples the hyperspectral feed to cast wavelength‑tinted god‑rays through the fog, limited to 0.08 % of total scene opacity to maintain clarity."
   ],
   "visual_avoid_rules": [
-    "Do not exceed the hyperspectral color shift limit of 2 % overall scene luminance to maintain natural night ambience.",
-    "Prevent photon‑mapping sample count from surpassing the 0.3 % frame‑time overhead threshold.",
-    "Avoid any micro‑shutter speed variance beyond ±0.05 ms to eliminate flicker.",
-    "Do not allow volumetric fog density to surpass 0.12 % of total scene opacity, preserving scene clarity."
+    "Do not exceed a total hyperspectral color shift of 2 % across all added effects.",
+    "Prevent the combined photon‑mapping and scattering sample budget from surpassing 0.3 % of frame time.",
+    "Avoid any micro‑shutter variance beyond ±0.05 ms to keep flicker‑free exposure."
   ],
-  "latest_upgrade_note": "Added hyperspectral‑driven volumetric fog and telemetry‑based micro‑lens distortion for richer depth, texture, and immersive resonance.",
-  "updated_at": "2026-12-22T12:50:34.962976+00:00"
+  "latest_upgrade_note": "Enhanced ocean glitter, resonant hull aberration, and tinted light shafts boost texture and atmosphere while respecting all performance and color constraints.",
+  "updated_at": "2026-12-23T12:50:32.565275+00:00"
 }
