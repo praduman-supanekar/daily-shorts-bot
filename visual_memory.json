@@ -1,15 +1,15 @@
 {
-  "generation": 37,
+  "generation": 38,
   "master_visual_rules": [
-    "Implement a hyperspectral-driven micro‑particle scattering layer on the ocean surface that reacts to real‑time wind telemetry, generating sub‑nanometer glitter speckles that preserve the 2 % lunar palette delta while adding 0.04 % additional scene luminance for richer sea‑foam texture.",
-    "Introduce a GPU‑accelerated, depth‑aware chromatic aberration rim around the ship's hull synced to structural vibration telemetry, staying within ±0.03 ms shutter variance to enhance resonance without flicker.",
-    "Add a dynamic, AI‑guided volumetric light shaft system that samples the hyperspectral feed to cast wavelength‑tinted god‑rays through the fog, limited to 0.08 % of total scene opacity to maintain clarity."
+    "Integrate a real‑time, AI‑driven micro‑foam displacement map on the ocean surface that reacts to vessel wake turbulence, adding sub‑nanometer foam granularity while staying within the 2 % lunar palette delta.",
+    "Apply a GPU‑accelerated, depth‑aware chromatic fringe that follows the ship's hull vibrations with a maximum offset of 0.025 ms, enhancing resonance without exceeding the ±0.03 ms shutter variance.",
+    "Deploy a volumetric light‑shaft cascade that samples the hyperspectral feed to emit wavelength‑tinted god‑rays through fog, limited to 0.07 % of total scene opacity for crisp atmospheric depth."
   ],
   "visual_avoid_rules": [
-    "Do not exceed a total hyperspectral color shift of 2 % across all added effects.",
-    "Prevent the combined photon‑mapping and scattering sample budget from surpassing 0.3 % of frame time.",
-    "Avoid any micro‑shutter variance beyond ±0.05 ms to keep flicker‑free exposure."
+    "Do not exceed a combined hyperspectral color shift of 2 % across all new effects.",
+    "Keep total photon‑mapping and scattering sample budget under 0.3 % of frame time.",
+    "Prevent any micro‑shutter variance beyond ±0.05 ms to ensure flicker‑free exposure."
   ],
-  "latest_upgrade_note": "Enhanced ocean glitter, resonant hull aberration, and tinted light shafts boost texture and atmosphere while respecting all performance and color constraints.",
-  "updated_at": "2026-12-23T12:50:32.565275+00:00"
+  "latest_upgrade_note": "Enhanced wake‑responsive foam, tighter hull fringe timing, and refined tinted shafts boost texture and atmosphere while respecting all performance and color limits.",
+  "updated_at": "2026-12-24T12:53:03.099271+00:00"
 }
