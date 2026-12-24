@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-23T11:01:05Z",
+  "updated_utc": "2026-12-24T11:01:04Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "LOW",
-  "latest_views": 20,
-  "avg_views": 56.7,
+  "latest_views": 1,
+  "avg_views": 55.8,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -32,23 +32,23 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "Why Santa Stopped Eating Cookies 🤔",
+  "radar_hint": "The Student With The Answers 😌 (fable)",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "Why Santa Stopped Eating Cookies 🤔",
+    "recommended_angle": "The Student With The Answers 😌 (fable)",
     "top_outliers": [
       {
-        "title": "Why Santa Stopped Eating Cookies 🤔",
-        "views": 6993948,
-        "views_per_hour": 172690.1,
-        "outlier_multiplier": 37.5,
+        "title": "The Student With The Answers 😌 (fable)",
+        "views": 6628259,
+        "views_per_hour": 339910.7,
+        "outlier_multiplier": 41.98,
         "source_handle": "@ZackDFilms"
       },
       {
-        "title": "How FNAF Was Invented 🤔",
-        "views": 6306571,
-        "views_per_hour": 293328.9,
-        "outlier_multiplier": 33.81,
+        "title": "Why Airplane Bathrooms Have Ashtrays 🤔",
+        "views": 6194819,
+        "views_per_hour": 495585.5,
+        "outlier_multiplier": 39.24,
         "source_handle": "@ZackDFilms"
       }
     ],
