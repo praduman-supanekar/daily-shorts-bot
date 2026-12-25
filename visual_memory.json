@@ -1,15 +1,15 @@
 {
-  "generation": 38,
+  "generation": 39,
   "master_visual_rules": [
-    "Integrate a real‑time, AI‑driven micro‑foam displacement map on the ocean surface that reacts to vessel wake turbulence, adding sub‑nanometer foam granularity while staying within the 2 % lunar palette delta.",
-    "Apply a GPU‑accelerated, depth‑aware chromatic fringe that follows the ship's hull vibrations with a maximum offset of 0.025 ms, enhancing resonance without exceeding the ±0.03 ms shutter variance.",
-    "Deploy a volumetric light‑shaft cascade that samples the hyperspectral feed to emit wavelength‑tinted god‑rays through fog, limited to 0.07 % of total scene opacity for crisp atmospheric depth."
+    "Introduce a real‑time, AI‑enhanced micro‑foam turbulence lattice that modulates foam granularity per wake curvature, staying within a 1.5 % lunar palette delta.",
+    "Apply a GPU‑driven, depth‑aware chromatic fringe that syncs to hull vibration frequency with a max temporal offset of 0.022 ms, preserving the ±0.03 ms shutter variance ceiling.",
+    "Layer a volumetric, hyperspectral light‑shaft cascade that samples ambient skylight to emit wavelength‑tinted god‑rays through mist, capped at 0.06 % of total scene opacity."
   ],
   "visual_avoid_rules": [
     "Do not exceed a combined hyperspectral color shift of 2 % across all new effects.",
     "Keep total photon‑mapping and scattering sample budget under 0.3 % of frame time.",
-    "Prevent any micro‑shutter variance beyond ±0.05 ms to ensure flicker‑free exposure."
+    "Prevent any micro‑shutter variance beyond ±0.05 ms."
   ],
-  "latest_upgrade_note": "Enhanced wake‑responsive foam, tighter hull fringe timing, and refined tinted shafts boost texture and atmosphere while respecting all performance and color limits.",
-  "updated_at": "2026-12-24T12:53:03.099271+00:00"
+  "latest_upgrade_note": "Added AI‑driven foam lattice and tighter fringe timing for richer texture and deeper atmospheric shafts while staying within performance and color budgets.",
+  "updated_at": "2026-12-25T12:50:46.848814+00:00"
 }
