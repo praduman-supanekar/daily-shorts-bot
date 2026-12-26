@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-25T11:01:11Z",
+  "updated_utc": "2026-12-26T11:01:02Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "MEDIUM",
-  "latest_views": 8,
-  "avg_views": 56.2,
+  "latest_views": 7,
+  "avg_views": 56.4,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -34,23 +34,23 @@
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Stop repeating overused terms (heist) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "Why Airplane Bathrooms Have Ashtrays 🤔",
+  "radar_hint": "How does it feel to be the wrap goddesses favorite",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "Why Airplane Bathrooms Have Ashtrays 🤔",
+    "recommended_angle": "How does it feel to be the wrap goddesses favorite",
     "top_outliers": [
       {
-        "title": "Why Airplane Bathrooms Have Ashtrays 🤔",
-        "views": 12717443,
-        "views_per_hour": 348423.1,
-        "outlier_multiplier": 68.71,
-        "source_handle": "@ZackDFilms"
+        "title": "How does it feel to be the wrap goddesses favorite",
+        "views": 7379453,
+        "views_per_hour": 84144.3,
+        "outlier_multiplier": 21.56,
+        "source_handle": "UCBVE0J8mua4MsjxPqrfAVsQ"
       },
       {
-        "title": "He Accidentally Got Into His Dad’s Taxi 😥",
-        "views": 5795682,
-        "views_per_hour": 150537.2,
-        "outlier_multiplier": 31.31,
+        "title": "How Spider-Man’s Tray Scene Was Filmed 🤔",
+        "views": 6220613,
+        "views_per_hour": 289330.8,
+        "outlier_multiplier": 18.17,
         "source_handle": "@ZackDFilms"
       }
     ],
