@@ -1,15 +1,15 @@
 {
-  "generation": 39,
+  "generation": 40,
   "master_visual_rules": [
-    "Introduce a real‑time, AI‑enhanced micro‑foam turbulence lattice that modulates foam granularity per wake curvature, staying within a 1.5 % lunar palette delta.",
-    "Apply a GPU‑driven, depth‑aware chromatic fringe that syncs to hull vibration frequency with a max temporal offset of 0.022 ms, preserving the ±0.03 ms shutter variance ceiling.",
-    "Layer a volumetric, hyperspectral light‑shaft cascade that samples ambient skylight to emit wavelength‑tinted god‑rays through mist, capped at 0.06 % of total scene opacity."
+    "Integrate an AI‑generated micro‑foam turbulence lattice that dynamically refines granularity based on real‑time wake curvature, limited to a 1.4 % lunar palette delta.",
+    "Deploy a GPU‑accelerated, depth‑aware chromatic fringe synced to hull vibration frequency with a maximum temporal offset of 0.020 ms, maintaining shutter variance within ±0.03 ms.",
+    "Add a volumetric hyperspectral light‑shaft cascade sampling ambient skylight to produce wavelength‑tinted god‑rays through mist, restricted to 0.05 % of total scene opacity."
   ],
   "visual_avoid_rules": [
     "Do not exceed a combined hyperspectral color shift of 2 % across all new effects.",
     "Keep total photon‑mapping and scattering sample budget under 0.3 % of frame time.",
     "Prevent any micro‑shutter variance beyond ±0.05 ms."
   ],
-  "latest_upgrade_note": "Added AI‑driven foam lattice and tighter fringe timing for richer texture and deeper atmospheric shafts while staying within performance and color budgets.",
-  "updated_at": "2026-12-25T12:50:46.848814+00:00"
+  "latest_upgrade_note": "Enhanced foam lattice detail and tighter fringe timing deliver richer texture and deeper atmospheric shafts while respecting performance and color budgets.",
+  "updated_at": "2026-12-26T12:50:10.188973+00:00"
 }
