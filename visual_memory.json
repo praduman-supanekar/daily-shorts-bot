@@ -1,15 +1,15 @@
 {
-  "generation": 40,
+  "generation": 41,
   "master_visual_rules": [
-    "Integrate an AI‑generated micro‑foam turbulence lattice that dynamically refines granularity based on real‑time wake curvature, limited to a 1.4 % lunar palette delta.",
-    "Deploy a GPU‑accelerated, depth‑aware chromatic fringe synced to hull vibration frequency with a maximum temporal offset of 0.020 ms, maintaining shutter variance within ±0.03 ms.",
-    "Add a volumetric hyperspectral light‑shaft cascade sampling ambient skylight to produce wavelength‑tinted god‑rays through mist, restricted to 0.05 % of total scene opacity."
+    "Introduce a multi-layered anisotropic mist veil that reacts to hull turbulence, modulating density at sub‑millimeter scales to enhance depth cues while staying within a 0.04 % opacity budget.",
+    "Apply a real‑time adaptive caustic mapping on water surfaces that syncs with the micro‑foam lattice, preserving chromatic fidelity under the 2 % hyperspectral shift limit.",
+    "Implement a high‑frequency, per‑frame micro‑vibration grain overlay tied to hull resonance, constrained to a shutter variance of ±0.02 ms for ultra‑tight motion realism."
   ],
   "visual_avoid_rules": [
-    "Do not exceed a combined hyperspectral color shift of 2 % across all new effects.",
-    "Keep total photon‑mapping and scattering sample budget under 0.3 % of frame time.",
+    "Do not exceed the combined hyperspectral color shift of 2 % across all added effects.",
+    "Maintain total photon‑mapping and scattering sample usage under 0.3 % of frame time.",
     "Prevent any micro‑shutter variance beyond ±0.05 ms."
   ],
-  "latest_upgrade_note": "Enhanced foam lattice detail and tighter fringe timing deliver richer texture and deeper atmospheric shafts while respecting performance and color budgets.",
-  "updated_at": "2026-12-26T12:50:10.188973+00:00"
+  "latest_upgrade_note": "Added reactive mist and adaptive caustics for richer atmospheric texture while keeping performance and color budgets tight.",
+  "updated_at": "2026-12-27T13:07:48.832410+00:00"
 }

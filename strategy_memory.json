@@ -1,15 +1,15 @@
 {
-  "iteration": 17,
+  "iteration": 18,
   "do_rules": [
-    "Start every real_survival_miracles Short with a brand‑new, high‑contrast danger visual that hasn’t appeared in the past 10 Shorts and pair it with a sharp sound effect within the first 2 seconds",
-    "At exactly 3.5 seconds overlay a bold ALL‑CAPS CTA (e.g., “WHAT WOULD YOU DO?”) zoomed tightly on the most dramatic element to boost comments and likes",
-    "From 4.5 seconds to the end keep continuous motion with rapid cuts or dynamic pans and finish with a visual cliff‑hanger that teases unresolved danger"
+    "Create a high‑contrast, fast‑moving danger visual within the first 2 seconds for every real_survival_miracles Short, using never‑used footage (e.g., a sudden wave crash or falling debris) paired with a sharp sound cue",
+    "At exactly 3.5 seconds overlay a bold ALL‑CAPS CTA (e.g., “WHAT WOULD YOU DO?”) zoomed tightly on the most dramatic element to provoke comments and likes",
+    "From 4.5 seconds to the end maintain continuous motion with rapid cuts or dynamic pans and end on a visual cliff‑hanger that hints at unresolved danger"
   ],
   "avoid_rules": [
-    "Reusing opening visuals, title phrasing, or thumbnail layouts across real_survival_miracles Shorts",
-    "Any static shot longer than 4.5 seconds without motion, which drives early drop‑off"
+    "Reusing any opening visual, title phrasing, or thumbnail layout from the past 10 Shorts, especially for real_survival_miracles content",
+    "Including any static shot longer than 4.5 seconds without motion, which drives early drop‑off"
   ],
   "next_experiment": "Produce two side‑by‑side variants of a real_survival_miracles Short: Variant A opens with a countdown timer overlay synced to an approaching avalanche; Variant B opens with an abrupt blizzard impact, ",
   "last_critique": "The latest video lacked an immediate, urgent visual hook, causing low watch time and zero comments",
-  "updated_at": "2026-12-26T12:46:13.067359+00:00"
+  "updated_at": "2026-12-27T13:01:22.895084+00:00"
 }
