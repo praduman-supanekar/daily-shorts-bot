@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-27T11:01:13Z",
+  "updated_utc": "2026-12-28T11:01:37Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
-  "slop_risk": "MEDIUM",
-  "latest_views": 1,
-  "avg_views": 54.3,
+  "slop_risk": "HIGH",
+  "latest_views": 4,
+  "avg_views": 54.4,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -15,13 +15,14 @@
     "survives",
     "real_survival_miracles",
     "fbi_psychology_power",
-    "heist"
+    "heist",
+    "lost",
+    "treasure"
   ],
   "winner_hooks": [
     "Amber Room Mystery: Nazi Loot Vanishes in 1945 #"
   ],
   "avoid_lessons": [
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap! | patterns: stop falling for, falling for this, for this real",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real",
     "CEO Watchdog: Stop repeating overused terms (everest, sherpa, days, survives) seen in >=3 of last 10 uploads.",
@@ -32,7 +33,8 @@
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest, survives, days) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads.",
-    "CEO Watchdog: Stop repeating overused terms (heist) seen in >=3 of last 10 uploads."
+    "CEO Watchdog: Stop repeating overused terms (heist) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: Stop repeating overused terms (lost, treasure) seen in >=3 of last 10 uploads."
   ],
   "radar_hint": "How Does a Helicopter Fly | 3D Eye",
   "radar_opportunity": {
@@ -41,16 +43,16 @@
     "top_outliers": [
       {
         "title": "How Does a Helicopter Fly | 3D Eye",
-        "views": 15507889,
-        "views_per_hour": 329955.1,
-        "outlier_multiplier": 18.25,
+        "views": 17385444,
+        "views_per_hour": 244865.4,
+        "outlier_multiplier": 20.42,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       },
       {
         "title": "How to Build a Nuclear Bunker | 3D Animation",
-        "views": 9123534,
-        "views_per_hour": 44987.8,
-        "outlier_multiplier": 10.73,
+        "views": 9252432,
+        "views_per_hour": 40795.6,
+        "outlier_multiplier": 10.87,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       }
     ],
