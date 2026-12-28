@@ -1,15 +1,15 @@
 {
-  "generation": 41,
+  "generation": 42,
   "master_visual_rules": [
-    "Introduce a multi-layered anisotropic mist veil that reacts to hull turbulence, modulating density at sub‑millimeter scales to enhance depth cues while staying within a 0.04 % opacity budget.",
-    "Apply a real‑time adaptive caustic mapping on water surfaces that syncs with the micro‑foam lattice, preserving chromatic fidelity under the 2 % hyperspectral shift limit.",
-    "Implement a high‑frequency, per‑frame micro‑vibration grain overlay tied to hull resonance, constrained to a shutter variance of ±0.02 ms for ultra‑tight motion realism."
+    "Integrate a sub‑surface scattering overlay on the aircraft fuselage that reacts to internal cabin lighting, modulating at 0.03 % opacity to amplify material depth without breaching the photon budget.",
+    "Deploy a dynamic volumetric light shaft system within the mist veil, syncing shaft density to turbulence peaks and staying under a 0.015 % luminance variance per frame.",
+    "Add a per‑frame micro‑glint lattice on water droplets that follows the adaptive caustic map, limited to a 0.01 % specular intensity rise to preserve chromatic fidelity."
   ],
   "visual_avoid_rules": [
     "Do not exceed the combined hyperspectral color shift of 2 % across all added effects.",
     "Maintain total photon‑mapping and scattering sample usage under 0.3 % of frame time.",
     "Prevent any micro‑shutter variance beyond ±0.05 ms."
   ],
-  "latest_upgrade_note": "Added reactive mist and adaptive caustics for richer atmospheric texture while keeping performance and color budgets tight.",
-  "updated_at": "2026-12-27T13:07:48.832410+00:00"
+  "latest_upgrade_note": "Introduced reactive sub‑surface scattering and volumetric light shafts to deepen atmospheric immersion while respecting strict performance and color budgets.",
+  "updated_at": "2026-12-28T12:50:55.284377+00:00"
 }
