@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-28T11:01:37Z",
+  "updated_utc": "2026-12-29T11:01:36Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
-  "slop_risk": "HIGH",
-  "latest_views": 4,
-  "avg_views": 54.4,
+  "slop_risk": "MEDIUM",
+  "latest_views": 1,
+  "avg_views": 54.2,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -23,7 +23,6 @@
     "Amber Room Mystery: Nazi Loot Vanishes in 1945 #"
   ],
   "avoid_lessons": [
-    "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Blizzard Miracle | patterns: stop falling for, falling for this, for this real",
     "AUTO-BAN REPEATED TITLES: Do NOT reuse STOP Falling For This real_survival_miracles Trap!; STOP Falling For This historical_mysteries_treasures Trap!; Sherpa Survives 6 Days in Everest Whiteout Miracle | patterns: stop falling for, falling for this, for this real",
     "CEO Watchdog: Stop repeating overused terms (everest, sherpa, days, survives) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Sanitize titles — raw snake_case slug leaked (real_survival_miracles, fbi_psychology_power).",
@@ -34,7 +33,8 @@
     "CEO Watchdog: 2 near-duplicate title pairs detected — rotate pillar, hook structure & visual style.",
     "CEO Watchdog: Stop repeating overused terms (sherpa, everest) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Stop repeating overused terms (heist) seen in >=3 of last 10 uploads.",
-    "CEO Watchdog: Stop repeating overused terms (lost, treasure) seen in >=3 of last 10 uploads."
+    "CEO Watchdog: Stop repeating overused terms (lost, treasure) seen in >=3 of last 10 uploads.",
+    "CEO Watchdog: Stop repeating overused terms (lost) seen in >=3 of last 10 uploads."
   ],
   "radar_hint": "How Does a Helicopter Fly | 3D Eye",
   "radar_opportunity": {
@@ -43,16 +43,16 @@
     "top_outliers": [
       {
         "title": "How Does a Helicopter Fly | 3D Eye",
-        "views": 17385444,
-        "views_per_hour": 244865.4,
-        "outlier_multiplier": 20.42,
+        "views": 18293235,
+        "views_per_hour": 192560.4,
+        "outlier_multiplier": 20.6,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       },
       {
         "title": "How to Build a Nuclear Bunker | 3D Animation",
-        "views": 9252432,
-        "views_per_hour": 40795.6,
-        "outlier_multiplier": 10.87,
+        "views": 9346441,
+        "views_per_hour": 37266.5,
+        "outlier_multiplier": 10.53,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       }
     ],
