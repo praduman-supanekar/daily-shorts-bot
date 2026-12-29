@@ -1,15 +1,15 @@
 {
-  "generation": 42,
+  "generation": 43,
   "master_visual_rules": [
-    "Integrate a sub‑surface scattering overlay on the aircraft fuselage that reacts to internal cabin lighting, modulating at 0.03 % opacity to amplify material depth without breaching the photon budget.",
-    "Deploy a dynamic volumetric light shaft system within the mist veil, syncing shaft density to turbulence peaks and staying under a 0.015 % luminance variance per frame.",
-    "Add a per‑frame micro‑glint lattice on water droplets that follows the adaptive caustic map, limited to a 0.01 % specular intensity rise to preserve chromatic fidelity."
+    "Implement a multi‑layered anisotropic diffusion filter on parchment textures, varying diffusion strength by 0.02 % per frame to reveal micro‑fibers without exceeding the photon budget.",
+    "Introduce a reactive atmospheric fog volume that samples ambient temperature gradients, modulating density at 0.025 % opacity to enhance depth while staying under the 0.015 % luminance variance limit.",
+    "Add a per‑frame micro‑glint lattice to illuminated ink strokes, tied to the adaptive caustic map, capped at 0.008 % specular intensity rise to preserve chromatic fidelity."
   ],
   "visual_avoid_rules": [
-    "Do not exceed the combined hyperspectral color shift of 2 % across all added effects.",
-    "Maintain total photon‑mapping and scattering sample usage under 0.3 % of frame time.",
-    "Prevent any micro‑shutter variance beyond ±0.05 ms."
+    "Do not exceed a combined hyperspectral color shift of 1.8 % across all new effects.",
+    "Keep total photon‑mapping and scattering sample usage under 0.28 % of frame time.",
+    "Avoid any micro‑shutter variance beyond ±0.04 ms."
   ],
-  "latest_upgrade_note": "Introduced reactive sub‑surface scattering and volumetric light shafts to deepen atmospheric immersion while respecting strict performance and color budgets.",
-  "updated_at": "2026-12-28T12:50:55.284377+00:00"
+  "latest_upgrade_note": "Layered anisotropic diffusion and temperature‑driven fog add tactile texture and atmospheric depth while respecting strict performance budgets.",
+  "updated_at": "2026-12-29T12:50:24.183963+00:00"
 }
