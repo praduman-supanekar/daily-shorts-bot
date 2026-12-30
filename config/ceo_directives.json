@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2026-12-29T11:01:36Z",
+  "updated_utc": "2026-12-30T11:01:29Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "17 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "MEDIUM",
-  "latest_views": 1,
-  "avg_views": 54.2,
+  "latest_views": 2,
+  "avg_views": 53.8,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -43,16 +43,16 @@
     "top_outliers": [
       {
         "title": "How Does a Helicopter Fly | 3D Eye",
-        "views": 18293235,
-        "views_per_hour": 192560.4,
-        "outlier_multiplier": 20.6,
+        "views": 18772209,
+        "views_per_hour": 157749.7,
+        "outlier_multiplier": 19.44,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       },
       {
-        "title": "How to Build a Nuclear Bunker | 3D Animation",
-        "views": 9346441,
-        "views_per_hour": 37266.5,
-        "outlier_multiplier": 10.53,
+        "title": "How Dams Are Built | 3D Eye",
+        "views": 7912998,
+        "views_per_hour": 100802.5,
+        "outlier_multiplier": 8.2,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       }
     ],
