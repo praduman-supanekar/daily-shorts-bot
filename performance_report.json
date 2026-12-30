@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-29T12:46:39.466201+00:00",
-  "total_videos": 42,
-  "measured_videos": 42,
-  "total_views": 1623,
+  "updated_at": "2026-12-30T12:46:07.431188+00:00",
+  "total_videos": 43,
+  "measured_videos": 43,
+  "total_views": 1626,
   "total_likes": 76,
   "total_comments": 18,
   "best_video_type": "historical_mysteries_treasures",
-  "today_video_type": "historical_mysteries_treasures",
+  "today_video_type": "fbi_psychology_power",
   "best_hook_style": "impossible_number",
-  "today_hook_style": "moment_of_crisis",
-  "latest_ai_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, leading to low watch time and no comments",
+  "today_hook_style": "impossible_number",
+  "latest_ai_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, resulting in low watch time and no viewer comments.",
   "next_experiment": "Create a split‑screen Short that simultaneously shows two competing danger scenarios (e.g., avalanche vs. tsunami) with synchronized countdown timers, then ask viewers to vote in comments for which sc",
   "top_performing": [
     {

@@ -1,15 +1,15 @@
 {
-  "generation": 43,
+  "generation": 44,
   "master_visual_rules": [
-    "Implement a multi‑layered anisotropic diffusion filter on parchment textures, varying diffusion strength by 0.02 % per frame to reveal micro‑fibers without exceeding the photon budget.",
-    "Introduce a reactive atmospheric fog volume that samples ambient temperature gradients, modulating density at 0.025 % opacity to enhance depth while staying under the 0.015 % luminance variance limit.",
-    "Add a per‑frame micro‑glint lattice to illuminated ink strokes, tied to the adaptive caustic map, capped at 0.008 % specular intensity rise to preserve chromatic fidelity."
+    "Apply a sub‑pixel anisotropic diffusion cascade on the parchment base, increasing diffusion strength by 0.018 % each frame to expose finer fiber detail while staying within the photon budget.",
+    "Integrate a temperature‑responsive volumetric fog that samples real‑time ambient heat maps, modulating density at 0.022 % opacity per frame to deepen spatial layers without breaching the 0.015 % luminance variance ceiling.",
+    "Overlay a dynamic micro‑glint lattice on illuminated ink strokes, driven by an adaptive caustic map, limiting specular intensity rise to 0.007 % per frame to preserve chromatic fidelity and add subtle sparkle."
   ],
   "visual_avoid_rules": [
-    "Do not exceed a combined hyperspectral color shift of 1.8 % across all new effects.",
-    "Keep total photon‑mapping and scattering sample usage under 0.28 % of frame time.",
-    "Avoid any micro‑shutter variance beyond ±0.04 ms."
+    "Do not allow cumulative hyperspectral color shift to exceed 1.7 % across all added effects.",
+    "Keep total photon‑mapping and scattering samples under 0.26 % of frame time.",
+    "Prevent micro‑shutter variance from surpassing ±0.035 ms."
   ],
-  "latest_upgrade_note": "Layered anisotropic diffusion and temperature‑driven fog add tactile texture and atmospheric depth while respecting strict performance budgets.",
-  "updated_at": "2026-12-29T12:50:24.183963+00:00"
+  "latest_upgrade_note": "Enhanced layered diffusion, temperature‑driven fog, and refined micro‑glint deliver richer texture and depth while respecting strict performance limits.",
+  "updated_at": "2026-12-30T12:52:00.194189+00:00"
 }
