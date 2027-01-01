@@ -1,15 +1,15 @@
 {
-  "generation": 45,
+  "generation": 46,
   "master_visual_rules": [
-    "Introduce a multi‑layered sub‑surface scattering pass on metallic components, incrementally boosting scattering depth by 0.012 % per frame to reveal micro‑groove reflections while staying under the photon budget.",
-    "Apply a directional heat‑gradient vortex fog that follows the camera’s dolly motion, modulating density at 0.018 % per frame to accentuate depth cues without exceeding the 0.015 % luminance variance limit.",
-    "Add a synchronized micro‑sparkle pulse to high‑contrast edges using a low‑frequency sinusoidal caustic driver, capping specular rise at 0.005 % per frame for a subtle cinematic shimmer."
+    "Introduce a volumetric light‑shaft cascade that tracks the primary light source, incrementally increasing shaft opacity by 0.009 % per frame to reveal hidden geometry while keeping total luminance variance under 0.012 %.",
+    "Layer a high‑frequency displacement map on concrete walls, advancing displacement depth by 0.011 % per frame to expose micro‑crack details without exceeding the photon‑budget cap.",
+    "Apply a subtle chromatic aberration drift tied to camera roll, shifting channel offset by 0.004 % per frame to enhance depth perception while staying within the 0.010 % color‑shift limit."
   ],
   "visual_avoid_rules": [
-    "Do not let cumulative hyperspectral color shift surpass 1.5 % across all effects.",
-    "Maintain total photon‑mapping and scattering samples below 0.24 % of frame time.",
-    "Restrict micro‑shutter variance to within ±0.030 ms."
+    "Prevent cumulative photon‑mapping samples from surpassing 0.22 % of frame time.",
+    "Disallow any fog density overshoot beyond the 0.017 % luminance variance threshold.",
+    "Restrict edge‑sparkle specular rise to a maximum of 0.004 % per frame."
   ],
-  "latest_upgrade_note": "Enhanced scattering, motion‑aligned fog, and edge‑focused sparkle deepen texture and atmosphere while preserving strict performance margins.",
-  "updated_at": "2026-12-31T12:51:56.166313+00:00"
+  "latest_upgrade_note": "Added dynamic light shafts, wall displacement, and controlled chromatic drift for richer texture and depth while respecting strict performance limits.",
+  "updated_at": "2027-01-01T12:49:49.390848+00:00"
 }

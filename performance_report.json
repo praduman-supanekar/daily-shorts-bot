@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T12:46:12.227375+00:00",
-  "total_videos": 44,
-  "measured_videos": 44,
-  "total_views": 1628,
+  "updated_at": "2027-01-01T12:45:58.425200+00:00",
+  "total_videos": 45,
+  "measured_videos": 45,
+  "total_views": 1634,
   "total_likes": 76,
   "total_comments": 19,
   "best_video_type": "historical_mysteries_treasures",
-  "today_video_type": "historical_mysteries_treasures",
+  "today_video_type": "genius_heists_escapes",
   "best_hook_style": "impossible_number",
-  "today_hook_style": "ticking_clock",
-  "latest_ai_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, resulting in low watch time and no viewer comments.",
+  "today_hook_style": "secret_mechanism",
+  "latest_ai_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, leading to low watch time and no viewer comments.",
   "next_experiment": "Create a split‑screen Short that simultaneously shows two competing danger scenarios (e.g., avalanche vs. tsunami) with synchronized countdown timers, then ask viewers to vote in the comments for whic",
   "top_performing": [
     {

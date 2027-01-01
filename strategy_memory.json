@@ -1,15 +1,15 @@
 {
-  "iteration": 22,
+  "iteration": 23,
   "do_rules": [
-    "Start each Short with a brand‑new, high‑contrast danger visual (e.g., a close‑up of a ticking bomb fuse or a flash of a wildfire) that hasn't appeared in the last 10 videos, and pair it with a sharp, attention‑grabbing sound cue within the first 2 seconds.",
-    "At exactly 3.5 seconds overlay a bold, ALL‑CAPS CTA using fresh wording and a different animation style each time (e.g., “CHOICE OR CHAOS?” with a quick pulse, then “DECIDE NOW!” with a slide‑in) to stimulate comments and likes.",
-    "From 4.5 seconds onward, use rapid cuts or speed‑ramped footage, never holding a static shot longer than 4.5 seconds, and finish with a cliff‑hanger that teases an unresolved outcome to boost watch‑through rate."
+    "Begin each Short with a brand‑new, high‑contrast danger visual that has not been used in the last 10 videos, paired with a sharp sound cue within the first 2 seconds to capture attention instantly.",
+    "At exactly 3.5 seconds, overlay a bold, ALL‑CAPS CTA with fresh wording and a unique animation style (e.g., pulse, slide‑in, flip) to prompt comments and likes.",
+    "From 4.5 seconds onward, employ rapid cuts or speed‑ramped footage, never holding a static shot longer than 4.5 seconds, and end with a cliff‑hanger that teases an unresolved outcome."
   ],
   "avoid_rules": [
     "Reusing any opening visual, title phrasing, thumbnail layout, or CTA animation from the previous 10 Shorts, especially for real_survival_miracles content.",
-    "Including static shots longer than 4.5 seconds, which cause early drop‑off and lower watch time."
+    "Including static shots longer than 4.5 seconds, which cause early drop‑off and lower watch‑through rates."
   ],
   "next_experiment": "Create a split‑screen Short that simultaneously shows two competing danger scenarios (e.g., avalanche vs. tsunami) with synchronized countdown timers, then ask viewers to vote in the comments for whic",
-  "last_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, resulting in low watch time and no viewer comments.",
-  "updated_at": "2026-12-31T12:46:17.458335+00:00"
+  "last_critique": "The latest video lacked an immediate, urgent visual hook in the first two seconds, leading to low watch time and no viewer comments.",
+  "updated_at": "2027-01-01T12:46:03.519897+00:00"
 }
