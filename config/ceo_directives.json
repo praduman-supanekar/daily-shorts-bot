@@ -1,13 +1,13 @@
 {
   "schema_version": "6.1.0-antislop-bridge",
-  "updated_utc": "2027-01-01T11:00:59Z",
+  "updated_utc": "2027-01-02T11:01:00Z",
   "channel": "PanchamDocs",
   "confidence": 0.9,
   "confidence_reason": "18 videos baseline",
   "latest_verdict": "NORMAL",
   "slop_risk": "MEDIUM",
-  "latest_views": 6,
-  "avg_views": 50.8,
+  "latest_views": 19,
+  "avg_views": 50.1,
   "banned_topics": [
     "everest",
     "sherpa",
@@ -36,24 +36,24 @@
     "CEO Watchdog: Stop repeating overused terms (lost, treasure) seen in >=3 of last 10 uploads.",
     "CEO Watchdog: Stop repeating overused terms (lost) seen in >=3 of last 10 uploads."
   ],
-  "radar_hint": "How Does a Helicopter Fly | 3D Eye",
+  "radar_hint": "How Dams Are Built | 3D Eye",
   "radar_opportunity": {
     "niche_label": "3D Facts & Visual Explainers",
-    "recommended_angle": "How Does a Helicopter Fly | 3D Eye",
+    "recommended_angle": "How Dams Are Built | 3D Eye",
     "top_outliers": [
       {
-        "title": "How Does a Helicopter Fly | 3D Eye",
-        "views": 19874832,
-        "views_per_hour": 119011.0,
-        "outlier_multiplier": 18.9,
+        "title": "How Dams Are Built | 3D Eye",
+        "views": 9322080,
+        "views_per_hour": 61940.7,
+        "outlier_multiplier": 7.96,
         "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
       },
       {
-        "title": "How Dams Are Built | 3D Eye",
-        "views": 8643968,
-        "views_per_hour": 68331.8,
-        "outlier_multiplier": 8.22,
-        "source_handle": "UC77PEgjHoZkdfpxcR3_k89Q"
+        "title": "Why Scientists Gave Chickens Fake Tails 🤔",
+        "views": 6074385,
+        "views_per_hour": 368144.5,
+        "outlier_multiplier": 5.19,
+        "source_handle": "@ZackDFilms"
       }
     ],
     "originality_rule": "NEVER copy competitor script or visuals — create a 100% original angle inspired by this niche demand."
